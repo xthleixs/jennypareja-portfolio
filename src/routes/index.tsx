@@ -1,23 +1,64 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { site, projects, about } from "@/data/content";
+import { ProjectCard } from "@/components/site/ProjectCard";
+import { Section, Eyebrow } from "@/components/site/Layout";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Jenny Pareja | Marketing Designer" },
+      { name: "description", content: "Marketing designer in Cebu blending social media, brand identity and strategy. Design that thinks. Strategy that shows." },
+      { property: "og:title", content: "Jenny Pareja | Marketing Designer" },
+      { property: "og:description", content: "Marketing designer in Cebu blending social media, brand identity and strategy. Design that thinks. Strategy that shows." },
+      { property: "og:type", content: "website" },
+    ],
+  }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Home() {
+  const featured = projects.filter((p) => p.tier === "featured").slice(0, 3);
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <section className="bg-hero">
+        <div className="mx-auto max-w-6xl px-5 py-24 md:py-36">
+          <Eyebrow>{site.name} · {site.role}</Eyebrow>
+          <h1 className="max-w-4xl text-5xl leading-[1.05] md:text-8xl">
+            Design that thinks. <span className="text-gradient italic">Strategy that shows.</span>
+          </h1>
+          <p className="mt-8 max-w-xl text-lg text-muted-foreground">{site.bioLine}</p>
+          <div className="mt-10 flex flex-wrap gap-4">
+            <Link to="/work" className="btn-primary">View work</Link>
+            <Link to="/contact" className="btn-outline">Get in touch</Link>
+          </div>
+        </div>
+      </section>
+
+      <Section>
+        <div className="mb-10 flex items-end justify-between gap-4">
+          <div><Eyebrow>Selected projects</Eyebrow><h2 className="text-4xl md:text-5xl">Featured work</h2></div>
+          <Link to="/work" className="text-sm text-blush underline-offset-4 hover:underline">All work →</Link>
+        </div>
+        <div className="grid gap-6 md:grid-cols-3">
+          {featured.map((p) => <ProjectCard key={p.slug} project={p} />)}
+        </div>
+      </Section>
+
+      <Section className="grid gap-8 md:grid-cols-[1fr_2fr]">
+        <div><Eyebrow>About</Eyebrow><h2 className="text-4xl md:text-5xl">Hi, I'm Jenny.</h2></div>
+        <div>
+          <p className="text-xl leading-relaxed text-muted-foreground">{about.teaser}</p>
+          <Link to="/about" className="btn-outline mt-8">More about me</Link>
+        </div>
+      </Section>
+
+      <Section>
+        <div className="rounded-2xl border border-border bg-hero px-6 py-16 text-center md:px-16">
+          <h2 className="text-4xl md:text-6xl">Have a brand that needs a <span className="text-gradient italic">story?</span></h2>
+          <p className="mx-auto mt-4 max-w-lg text-muted-foreground">I'm open to marketing designer roles in social media and graphic design.</p>
+          <Link to="/contact" className="btn-primary mt-8">Get in touch</Link>
+        </div>
+      </Section>
+    </>
   );
 }
