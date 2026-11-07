@@ -20,14 +20,14 @@ function Home() {
   const featured = projects.filter((p) => p.tier === "featured").slice(0, 3);
   return (
     <>
-      <section className="bg-hero">
-        <div className="mx-auto max-w-6xl px-5 py-24 md:py-36">
+      <section className="bg-hero flex min-h-[calc(100svh-4rem)] items-center justify-center">
+        <div className="mx-auto flex w-full max-w-5xl flex-col items-center px-5 py-24 text-center md:py-32">
           <Eyebrow>{site.name} · {site.role}</Eyebrow>
-          <h1 className="max-w-4xl text-5xl leading-[1.05] md:text-8xl">
+          <h1 className="mt-5 max-w-5xl text-5xl leading-[1.05] md:text-8xl">
             Design that thinks. <span className="text-gradient italic">Strategy that shows.</span>
           </h1>
-          <p className="mt-8 max-w-xl text-lg text-muted-foreground">{site.bioLine}</p>
-          <div className="mt-10 flex flex-wrap gap-4">
+          <p className="mx-auto mt-8 max-w-2xl text-lg text-muted-foreground">{site.bioLine}</p>
+          <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link to="/work" className="btn-primary">View work</Link>
             <Link to="/contact" className="btn-outline">Get in touch</Link>
           </div>
