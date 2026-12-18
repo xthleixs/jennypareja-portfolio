@@ -7,9 +7,17 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "Contact — Jenny Pareja | Marketing Designer" },
-      { name: "description", content: "Contact Jenny Pareja about marketing designer roles in social media and graphic design." },
+      {
+        name: "description",
+        content:
+          "Contact Jenny Pareja about marketing designer roles in social media and graphic design.",
+      },
       { property: "og:title", content: "Contact — Jenny Pareja | Marketing Designer" },
-      { property: "og:description", content: "Contact Jenny Pareja about marketing designer roles in social media and graphic design." },
+      {
+        property: "og:description",
+        content:
+          "Contact Jenny Pareja about marketing designer roles in social media and graphic design.",
+      },
       { property: "og:type", content: "website" },
     ],
   }),
@@ -45,7 +53,9 @@ function Contact() {
           </a>
         )}
       </div>
-      <Link to="/work" className="text-link">Explore selected work ↗</Link>
+      <Link to="/work" className="text-link">
+        Explore selected work ↗
+      </Link>
     </Section>
   );
 }
