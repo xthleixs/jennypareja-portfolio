@@ -32,21 +32,37 @@ function Contact() {
       <p className="contact-lede">{contact.intro}</p>
       <div className="contact-links">
         {contact.email && (
-          <a className="contact-link-row" href={"mailto:" + contact.email} aria-label={"Email Jenny Pareja at " + contact.email}>
+          <a
+            className="contact-link-row"
+            href={"mailto:" + contact.email}
+            aria-label={"Email Jenny Pareja at " + contact.email}
+          >
             <Mail aria-hidden="true" />
             <span className="contact-link-label">Email</span>
             <span className="contact-link-value">{contact.email}</span>
           </a>
         )}
         {contact.linkedIn && (
-          <a className="contact-link-row" href={contact.linkedIn} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn: Jenny Pareja">
+          <a
+            className="contact-link-row"
+            href={contact.linkedIn}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn: Jenny Pareja"
+          >
             <Linkedin aria-hidden="true" />
             <span className="contact-link-label">LinkedIn</span>
             <span className="contact-link-value">Jenny Pareja</span>
           </a>
         )}
         {contact.instagram && (
-          <a className="contact-link-row" href={contact.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram: @jensight_">
+          <a
+            className="contact-link-row"
+            href={contact.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram: @jensight_"
+          >
             <Instagram aria-hidden="true" />
             <span className="contact-link-label">Instagram</span>
             <span className="contact-link-value">@jensight_</span>
