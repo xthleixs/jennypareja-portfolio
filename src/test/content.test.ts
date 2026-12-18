@@ -1,15 +1,31 @@
 import { describe, expect, it } from "vitest";
-import { projects, contact } from "@/data/content";
+import { projects, categoryOrder } from "@/data/content";
 
-describe("content rules", () => {
-  it("has exactly 3 featured projects", () => {
-    expect(projects.filter((p) => p.tier === "featured")).toHaveLength(3);
+describe("portfolio content rules", () => {
+  it("uses the four approved work categories", () => {
+    expect(categoryOrder.map((item) => item.category)).toEqual(["live", "class", "mock", "subcontract"]);
   });
-  it("text-only project shows no image", () => {
-    expect(projects.find((p) => p.tier === "text")?.hasImage).toBe(false);
+
+  it("keeps Likha Attelier unpublished", () => {
+    expect(projects.some((project) => project.title.toLowerCase().includes("likha"))).toBe(false);
   });
-  it("uses the placeholder email and no phone", () => {
-    expect(contact.email).toBe("hello@example.com");
-    expect(JSON.stringify(contact)).not.toMatch(/phone|\+63/i);
+
+  it("keeps subcontract work text-only and without a case-study route", () => {
+    const subcontract = projects.find((project) => project.category === "subcontract");
+    expect(subcontract).toBeDefined();
+    expect(subcontract?.sections).toBeUndefined();
+    expect(subcontract?.externalLink).toBeUndefined();
+  });
+
+  it("does not publish placeholder contact details", () => {
+    expect(JSON.stringify(projects)).not.toMatch(/example\.com|\[add/i);
+  });
+
+  it("does not include empty case-study sections", () => {
+    for (const project of projects) {
+      for (const section of project.sections ?? []) {
+        expect((section.paragraphs?.length ?? 0) + (section.bullets?.length ?? 0)).toBeGreaterThan(0);
+      }
+    }
   });
 });

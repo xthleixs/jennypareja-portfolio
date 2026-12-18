@@ -16,19 +16,17 @@ import { Header, Footer } from "@/components/site/Layout";
 
 function NotFoundComponent() {
   return (
-    <div className="bg-hero flex min-h-[70vh] items-center justify-center px-5 py-24">
-      <div className="max-w-md text-center">
-        <p className="text-gradient font-display text-8xl">404</p>
-        <h1 className="mt-4 text-4xl">This page wandered off</h1>
-        <p className="mt-3 text-muted-foreground">
-          The page you're looking for doesn't exist or has moved. Let's get you back on track.
-        </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link to="/" className="btn-primary">Go home</Link>
-          <Link to="/work" className="btn-outline">See my work</Link>
+    <section className="not-found-page">
+      <div>
+        <p className="eyebrow">404</p>
+        <h1 className="page-title">This page wandered off.</h1>
+        <p className="section-intro">The page you're looking for doesn't exist or has moved.</p>
+        <div className="hero-actions">
+          <Link to="/" className="button button-primary">Go home</Link>
+          <Link to="/work" className="button button-secondary">See my work</Link>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -40,33 +38,26 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+    <section className="not-found-page">
+      <div>
+        <p className="eyebrow">Something went wrong</p>
+        <h1 className="page-title">This page didn't load.</h1>
+        <p className="section-intro">You can try refreshing or head back to the homepage.</p>
+        <div className="hero-actions">
           <button
+            type="button"
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="button button-primary"
           >
             Try again
           </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            Go home
-          </a>
+          <a href="/" className="button button-secondary">Go home</a>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -76,17 +67,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Jenny Pareja | Marketing Designer" },
-      { name: "description", content: "Portfolio of Jenny Pareja, marketing designer in Cebu." },
+      { name: "description", content: "Portfolio of Jenny Pareja, marketing designer." },
       { name: "author", content: "Jenny Pareja" },
       { property: "og:site_name", content: "Jenny Pareja | Marketing Designer" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
+      { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -106,6 +94,11 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(() => { try { const saved = localStorage.getItem("jp-theme"); const theme = saved === "light" || saved === "dark" ? saved : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.dataset.theme = theme; } catch { document.documentElement.dataset.theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; } })();`,
+          }}
+        />
         <HeadContent />
       </head>
       <body>

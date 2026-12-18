@@ -116,3 +116,7 @@
   display: inline-block; border: 1px dashed var(--blush); color: var(--blush);
   border-radius: 6px; padding: .1rem .45rem; font-size: .8rem;
 }
+
+.not-found-page { width: min(1120px, calc(100% - 40px)); min-height: 68vh; margin: 0 auto; display: flex; align-items: center; }
+.not-found-page > div { max-width: 650px; }
+.not-found-page .hero-actions { margin-top: 30px; }

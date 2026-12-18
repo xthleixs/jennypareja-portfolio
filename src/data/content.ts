@@ -1,26 +1,31 @@
-// All site content lives here. Edit text without touching components.
-// Anything in [brackets] is a placeholder that still needs real info.
+export type ProjectCategory = "live" | "class" | "mock" | "subcontract";
 
-export type Tier = "featured" | "summary" | "side" | "text";
+export interface CaseStudySection {
+  heading: string;
+  paragraphs?: string[];
+  bullets?: string[];
+}
 
 export interface Project {
   slug: string;
   title: string;
-  tier: Tier;
+  category: ProjectCategory;
+  categoryLabel: string;
+  status: string;
   description: string;
   role: string;
   tags: string[];
-  highlights?: string[];
-  link?: { label: string; href?: string; placeholder?: string };
-  hasImage: boolean;
+  featured?: boolean;
+  sections?: CaseStudySection[];
+  externalLink?: { label: string; href: string };
 }
 
-export const tierLabels: Record<Tier, string> = {
-  featured: "Featured project",
-  summary: "Project summary",
-  side: "Side build",
-  text: "Class project",
-};
+export const categoryOrder: { category: ProjectCategory; heading: string; description: string }[] = [
+  { category: "live", heading: "Live projects", description: "Work developed beyond the classroom and used in real settings." },
+  { category: "class", heading: "Class work", description: "Academic projects, research, and collaborative coursework." },
+  { category: "mock", heading: "Mock projects", description: "Self-directed concepts built to explore brand and campaign thinking." },
+  { category: "subcontract", heading: "Subcontract work", description: "Selected support work completed for other teams." },
+];
 
 export const site = {
   name: "Jenny Pareja",
@@ -28,143 +33,111 @@ export const site = {
   role: "Marketing Designer",
   monogram: "JP",
   tagline: "Design that thinks. Strategy that shows.",
-  bioLine: "BSBA Marketing student designing brand campaigns that actually convert. Mock projects. Real strategy.",
-  location: "Lapu-Lapu City, Cebu, Philippines",
+  bioLine: "BSBA Marketing Management student designing brand campaigns that connect creative decisions with marketing strategy.",
 };
 
 export const projects: Project[] = [
   {
     slug: "the-pop-pickleball-club",
     title: "THE POP. Pickleball Club",
-    tier: "featured",
-    description: "A Shopee affiliate content brand for pickleball players: “play more. spend less.”",
-    role: "Founder · Brand & content designer",
-    tags: ["Brand system", "Content SOP", "Affiliate marketing", "Website"],
-    highlights: [
-      "Brand system and tagline “play more. spend less.”",
-      "Content playbook SOP",
-      "Hook library",
-      "Naming convention system",
-      "Companion gear-guide website",
+    category: "live",
+    categoryLabel: "Live project",
+    status: "Live · Website published; social content not yet launched",
+    description: "A Philippine budget-pickleball affiliate brand built around helping casual players find accessible gear.",
+    role: "Founder · Brand and content direction",
+    tags: ["Brand identity", "Affiliate content", "Website", "Buying guides"],
+    featured: true,
+    sections: [
+      { heading: "Overview", paragraphs: ["THE POP. is a Philippine budget-pickleball affiliate brand. It helps people discover pickleball gear and sends interested visitors to external product checkouts through affiliate links."] },
+      { heading: "Backstory", paragraphs: ["The project began as an affiliate-content experiment and developed into a focused pickleball brand. The positioning is built around accessible gear and a straightforward, honest tone."] },
+      { heading: "Audience", paragraphs: ["The content is aimed at casual players, beginners, and lifestyle buyers who want practical, budget-conscious gear recommendations."] },
+      { heading: "My role", bullets: ["Founder and brand direction", "Content strategy and planning", "Website planning and structure"] },
+      { heading: "What I made", bullets: ["Brand identity and visual direction", "Content playbook and hook library", "Website structure for buying guides and product discovery"] },
+      { heading: "Status & links", paragraphs: ["The website is live. Social content has not yet launched."] },
     ],
-    hasImage: true,
-  },
-  {
-    slug: "solv",
-    title: "SOLV",
-    tier: "featured",
-    description: "A mock Filipino Gen Z energy and focus powder drink with a tropical, Taglish voice.",
-    role: "Brand & campaign designer (mock project)",
-    tags: ["Brand identity", "Instagram campaign", "Copywriting"],
-    highlights: [
-      "Tropical color palette",
-      "Taglish copy",
-      "12-post Instagram campaign in a checkerboard grid",
-      "Creative brief and brand guidelines",
-    ],
-    hasImage: true,
-  },
-  {
-    slug: "bnpl-finance-tracker",
-    title: "BNPL Finance Tracker",
-    tier: "featured",
-    description: "Thesis project: a personal finance app for buy-now-pay-later users in the Philippines.",
-    role: "[add my role]",
-    tags: ["Thesis", "Fintech", "App concept"],
-    highlights: ["Problem: [add problem]", "Audience: [add audience]", "My role: [add my role]"],
-    hasImage: true,
-  },
-  {
-    slug: "likha-attelier",
-    title: "Likha Attelier",
-    tier: "summary",
-    description: "A mock elevated Filipino fashion brand in Cream, Noir and Gold.",
-    role: "Brand designer (mock project)",
-    tags: ["Brand identity", "Creative brief", "Brand guidelines"],
-    hasImage: true,
-  },
-  {
-    slug: "social-media-ads-support",
-    title: "Social media design and ads support",
-    tier: "summary",
-    description: "Sub-contracted remote work on social posts, ad uploads and process documentation.",
-    role: "Remote social media designer",
-    tags: ["Social media design", "Meta Ads", "TikTok Ads", "SOP"],
-    highlights: [
-      "Social media post design",
-      "Meta and TikTok ads uploads",
-      "A 9-phase implementation process document",
-    ],
-    hasImage: true,
   },
   {
     slug: "any-lab",
     title: "Any Lab",
-    tier: "side",
-    description: "A music-learning web app for music theory, piano, guitar and ear training, built with Lovable.",
+    category: "live",
+    categoryLabel: "Live project",
+    status: "Live personal project",
+    description: "A personal music-learning web application for exploring music theory, piano, guitar, and ear training.",
     role: "Builder",
-    tags: ["Web app", "Lovable", "Education"],
-    link: { label: "Visit Any Lab", placeholder: "[add public link]" },
-    hasImage: true,
+    tags: ["Web application", "Music learning", "Product building"],
+    featured: true,
+    sections: [
+      { heading: "Overview", paragraphs: ["Any Lab is a personal project focused on creating a place to learn and practise music skills."] },
+      { heading: "My role", bullets: ["Product concept and application building"] },
+    ],
   },
   {
-    slug: "e-commerce-social-media",
-    title: "E-commerce social media marketing project",
-    tier: "text",
-    description: "A class project helping a small e-commerce business upgrade its social media marketing.",
-    role: "Student team member",
-    tags: ["Class project", "Social media strategy"],
-    hasImage: false,
+    slug: "pocketvault",
+    title: "PocketVault",
+    category: "class",
+    categoryLabel: "Class work",
+    status: "Academic project",
+    description: "A thesis-related BNPL finance tracker developed as part of a team project.",
+    role: "Team leadership · Application development",
+    tags: ["BNPL", "Financial literacy", "Application development", "Team project"],
+    featured: true,
+    sections: [
+      { heading: "Overview", paragraphs: ["PocketVault is a class project connected to research on Buy Now, Pay Later use and financial strain. The project includes the development of a finance-tracking application."] },
+      { heading: "My role", bullets: ["Team leadership", "Application development"] },
+    ],
   },
-];
-
-export const tierOrder: { tier: Tier; heading: string }[] = [
-  { tier: "featured", heading: "Featured" },
-  { tier: "summary", heading: "More projects" },
-  { tier: "side", heading: "Side build" },
-  { tier: "text", heading: "Class work" },
+  {
+    slug: "reign-digital-team-leadership",
+    title: "Reign Digital: Team Leadership & Workflow",
+    category: "class",
+    categoryLabel: "Class work",
+    status: "Academic project · Workflow visual not yet available",
+    description: "A class project focused on team leadership and workflow planning.",
+    role: "Team leadership and workflow planning",
+    tags: ["Strategic management", "Team leadership", "Workflow"],
+    sections: [
+      { heading: "Overview", paragraphs: ["A class project examining team leadership and the organization of work within a digital business context."] },
+      { heading: "My role", bullets: ["Team leadership", "Workflow planning"] },
+    ],
+  },
+  {
+    slug: "solv",
+    title: "SOLV",
+    category: "mock",
+    categoryLabel: "Mock project",
+    status: "Concept project",
+    description: "A mock Filipino Gen Z energy and focus drink brand with a tropical visual direction and Taglish voice.",
+    role: "Brand and campaign designer",
+    tags: ["Brand identity", "Creative direction", "Taglish copywriting", "Instagram campaign"],
+    featured: true,
+    sections: [
+      { heading: "Overview", paragraphs: ["SOLV is a mock Filipino Gen Z energy and focus drink concept. The visual direction uses a tropical palette and a direct, approachable Taglish voice."] },
+      { heading: "My role", bullets: ["Brand identity and creative direction", "Taglish copywriting", "Instagram campaign design"] },
+      { heading: "What I made", bullets: ["Brand visual direction", "Product packaging concepts", "Instagram campaign assets"] },
+    ],
+  },
+  {
+    slug: "social-media-design-ads-support",
+    title: "Social Media Design & Ads Support",
+    category: "subcontract",
+    categoryLabel: "Subcontract work",
+    status: "Selected support work",
+    description: "Subcontracted support across social media design, ad uploads, and process documentation.",
+    role: "Remote social media designer",
+    tags: ["Social media design", "Ad operations", "Process documentation"],
+  },
 ];
 
 export const about = {
   intro: [
-    "Hi, I’m Jenny. I’m a BSBA Marketing Management student at Cebu Technological University, based in Lapu-Lapu City, Cebu.",
-    "I work hands-on with social media design, brand identity and content systems. I also run THE POP. Pickleball Club, a pickleball affiliate content brand where I test my ideas in the real world.",
-    "[add a personal line about what drives you]",
+    "I'm a BSBA Marketing Management student at Cebu Technological University, Main Campus, in Cebu.",
+    "I'm open to marketing designer roles focused on social media and graphic design.",
   ],
-  teaser:
-    "Marketing student in Cebu working at the intersection of design and strategy: social media, brand identity and the systems that keep content consistent.",
-  skills: [
-    "Social media design and content planning",
-    "Brand identity and guidelines",
-    "Short-form video editing",
-    "Shopee affiliate marketing",
-    "Website building with Lovable",
-    "Process documentation and SOPs",
-  ],
-  tools: ["Canva", "Meta Ads Manager", "TikTok Ads Manager", "Lovable"],
-  education: [
-    { school: "Cebu Technological University", program: "BSBA Marketing Management", years: "[add years]" },
-  ],
-  certifications: [
-    { name: "Social Media Management course", issuer: "[add issuer]" },
-    { name: "Social Media Marketing", issuer: "Coursera" },
-    { name: "Write Impactful Briefs", issuer: "Coursera" },
-    { name: "Canva design courses", issuer: "Canva" },
-  ],
-  languages: ["English", "Filipino"],
-  resume: { label: "Download resume", href: undefined as string | undefined, placeholder: "[add resume link]" },
+  teaser: "BSBA Marketing Management student at Cebu Technological University, interested in marketing design, social media, and graphic design.",
 };
 
 export const contact = {
-  intro:
-    "Looking for a marketing designer who thinks about strategy as much as visuals? I’d love to hear about your brand, role or project.",
-  email: "hello@example.com",
-  socials: [
-    { name: "LinkedIn", href: undefined as string | undefined },
-    { name: "Instagram", href: undefined as string | undefined },
-    { name: "TikTok", href: undefined as string | undefined },
-    { name: "Behance", href: undefined as string | undefined },
-  ],
+  intro: "I'm open to conversations about marketing designer roles in social media and graphic design.",
 };
 
 export const nav = [

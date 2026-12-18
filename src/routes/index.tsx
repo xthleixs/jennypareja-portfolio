@@ -1,15 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { site, projects, about } from "@/data/content";
 import { ProjectCard } from "@/components/site/ProjectCard";
-import { Section, Eyebrow } from "@/components/site/Layout";
+import { Section, Eyebrow, MonogramPanel } from "@/components/site/Layout";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Jenny Pareja | Marketing Designer" },
-      { name: "description", content: "Marketing designer in Cebu blending social media, brand identity and strategy. Design that thinks. Strategy that shows." },
-      { property: "og:title", content: "Jenny Pareja | Marketing Designer" },
-      { property: "og:description", content: "Marketing designer in Cebu blending social media, brand identity and strategy. Design that thinks. Strategy that shows." },
+      { title: site.title },
+      { name: "description", content: "Portfolio of Jenny Pareja, BSBA Marketing Management student interested in marketing design, social media, and graphic design." },
+      { property: "og:title", content: site.title },
+      { property: "og:description", content: site.tagline },
       { property: "og:type", content: "website" },
     ],
   }),
@@ -17,46 +17,60 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const featured = projects.filter((p) => p.tier === "featured").slice(0, 3);
+  const featured = projects.filter((project) => project.featured);
   return (
     <>
-      <section className="bg-hero flex min-h-[calc(100svh-4rem)] items-center justify-center">
-        <div className="mx-auto flex w-full max-w-5xl flex-col items-center px-5 py-24 text-center md:py-32">
-          <Eyebrow>{site.name} · {site.role}</Eyebrow>
-          <h1 className="mt-5 max-w-5xl text-5xl leading-[1.05] md:text-8xl">
-            Design that thinks. <span className="text-gradient italic">Strategy that shows.</span>
-          </h1>
-          <p className="mx-auto mt-8 max-w-2xl text-lg text-muted-foreground">{site.bioLine}</p>
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Link to="/work" className="btn-primary">View work</Link>
-            <Link to="/contact" className="btn-outline">Get in touch</Link>
+      <section className="hero-section">
+        <div className="hero-inner">
+          <div className="hero-copy">
+            <Eyebrow>{site.name} · {site.role}</Eyebrow>
+            <h1>Design that thinks. <em>Strategy that shows.</em></h1>
+            <p>{site.bioLine}</p>
+            <div className="hero-actions">
+              <Link to="/work" className="button button-primary">View work</Link>
+              <Link to="/contact" className="button button-secondary">Get in touch</Link>
+            </div>
           </div>
+          <MonogramPanel className="hero-artwork" />
         </div>
       </section>
 
-      <Section>
-        <div className="mb-10 flex items-end justify-between gap-4">
-          <div><Eyebrow>Selected projects</Eyebrow><h2 className="text-4xl md:text-5xl">Featured work</h2></div>
-          <Link to="/work" className="text-sm text-blush underline-offset-4 hover:underline">All work →</Link>
-        </div>
-        <div className="grid gap-6 md:grid-cols-3">
-          {featured.map((p) => <ProjectCard key={p.slug} project={p} />)}
+      <Section className="reading-section">
+        <Eyebrow>Portfolio guide</Eyebrow>
+        <h2>How to read my work</h2>
+        <p className="section-intro">The labels tell you what kind of work you're looking at and where it sits today.</p>
+        <div className="category-guide">
+          <div><span>01</span><h3>Live projects</h3><p>Projects developed beyond the classroom and used in real settings.</p></div>
+          <div><span>02</span><h3>Class work</h3><p>Academic projects and collaborative coursework.</p></div>
+          <div><span>03</span><h3>Mock projects</h3><p>Self-directed concepts created to explore brand and campaign thinking.</p></div>
+          <div><span>04</span><h3>Subcontract work</h3><p>Selected support work, with confidential client details kept private.</p></div>
         </div>
       </Section>
 
-      <Section className="grid gap-8 md:grid-cols-[1fr_2fr]">
-        <div><Eyebrow>About</Eyebrow><h2 className="text-4xl md:text-5xl">Hi, I'm Jenny.</h2></div>
+      <Section>
+        <div className="section-heading-row">
+          <div><Eyebrow>Selected projects</Eyebrow><h2>Featured work</h2></div>
+          <Link to="/work" className="text-link">All work ↗</Link>
+        </div>
+        <div className="project-grid">
+          {featured.map((project) => <ProjectCard key={project.slug} project={project} />)}
+        </div>
+      </Section>
+
+      <Section className="home-about">
+        <div><Eyebrow>A little about me</Eyebrow><h2>Marketing with a design lens.</h2></div>
         <div>
-          <p className="text-xl leading-relaxed text-muted-foreground">{about.teaser}</p>
-          <Link to="/about" className="btn-outline mt-8">More about me</Link>
+          <p>{about.teaser}</p>
+          <Link to="/about" className="text-link">More about me ↗</Link>
         </div>
       </Section>
 
       <Section>
-        <div className="rounded-2xl border border-border bg-hero px-6 py-16 text-center md:px-16">
-          <h2 className="text-4xl md:text-6xl">Have a brand that needs a <span className="text-gradient italic">story?</span></h2>
-          <p className="mx-auto mt-4 max-w-lg text-muted-foreground">I'm open to marketing designer roles in social media and graphic design.</p>
-          <Link to="/contact" className="btn-primary mt-8">Get in touch</Link>
+        <div className="contact-band">
+          <Eyebrow>Start a conversation</Eyebrow>
+          <h2>Have a project or role in mind?</h2>
+          <p>I'm open to marketing designer roles in social media and graphic design.</p>
+          <Link to="/contact" className="button button-primary">Get in touch</Link>
         </div>
       </Section>
     </>
