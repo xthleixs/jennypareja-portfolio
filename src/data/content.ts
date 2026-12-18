@@ -223,11 +223,92 @@ export const projects: Project[] = [
 
 export const about = {
   intro: [
-    "I'm a BSBA Marketing Management student at Cebu Technological University, Main Campus, in Cebu.",
-    "I am interested in social media and graphic design.",
+    "I'm a Marketing Management student who brings creativity into the way I approach ideas and projects. From building digital experiences to developing brand concepts, I enjoy combining marketing principles with design to turn ideas into something tangible.",
   ],
   teaser:
     "I'm a Marketing Management student who brings creativity into the way I approach ideas and projects. From building digital experiences to developing brand concepts, I enjoy combining marketing principles with design to turn ideas into something tangible.",
+  education: [
+    {
+      institution: "Cebu Technological University, Main Campus",
+      qualification: "BSBA, Major in Marketing Management",
+      period: "2023 to present",
+    },
+    {
+      institution: "ACLC College of Mandaue",
+      qualification: "Senior High, Accountancy, Business, and Management strand",
+      period: "2021–2023",
+    },
+  ],
+  skills: {
+    professional: [
+      "Social Media Design",
+      "Brand Identity and Guidelines",
+      "Content Planning",
+      "Copywriting",
+      "Meta Ads Manager",
+      "TikTok Ads Manager",
+      "Canva",
+      "Social Media Management",
+      "Creative Brief Writing",
+      "Process Documentation and SOPs",
+    ],
+    soft: [
+      "Leadership",
+      "Time Management",
+      "Adaptability",
+      "Problem Solving",
+      "Communication Skills",
+    ],
+  },
+  certifications: [
+    {
+      name: "Write Impactful Briefs",
+      issuer: "Coursera",
+      date: "April 3, 2026",
+    },
+    {
+      name: "Social Media Management",
+      issuer: "Meta (via Coursera)",
+      date: "January 16, 2026",
+    },
+    {
+      name: "Canva Essentials",
+      issuer: "Canva Design School",
+      date: "December 5, 2025",
+    },
+    {
+      name: "Marketing with Canva",
+      issuer: "Canva Design School",
+      date: "November 28, 2025",
+    },
+    {
+      name: "Graphic Design Essentials",
+      issuer: "Canva Design School",
+      date: "November 21, 2025",
+    },
+  ],
+  experience: [
+    {
+      role: "Designer and Assistant, Social Media Management (Sub-contract)",
+      organization: "Client brand (name withheld)",
+      location: "Remote",
+      period: "October 2025 to October 2026",
+      responsibilities: [
+        "Designed social media posts for the client brand.",
+        "Uploaded ads on Meta Ads Manager and TikTok Ads Manager for the client brand.",
+      ],
+    },
+    {
+      role: "Team Leader",
+      organization: "PocketVault",
+      context: "Thesis project",
+    },
+    {
+      role: "Team Leader",
+      organization: "Reign Digital",
+      context: "Class project",
+    },
+  ],
 };
 
 export const contact = {
