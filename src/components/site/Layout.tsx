@@ -6,13 +6,13 @@ function ThemeToggle() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
 
   useEffect(() => {
-    const current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+    const current = document.documentElement.dataset["theme"] === "dark" ? "dark" : "light";
     setTheme(current);
   }, []);
 
   function toggleTheme() {
     const next = theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
+    document.documentElement.dataset["theme"] = next;
     try {
       window.localStorage.setItem("jp-theme", next);
     } catch {
