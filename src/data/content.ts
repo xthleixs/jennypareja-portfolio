@@ -53,7 +53,8 @@ export const site = {
   role: "Marketing Student",
   monogram: "JP",
   tagline: "Marketing student. Learning by building.",
-  bioLine: "BSBA Marketing Management student learning through brand and social media projects.",
+  bioLine:
+    "BSBA Marketing Management student at Cebu Technological University. Exploring marketing through design, digital projects, and hands-on work.",
 };
 
 export const projects: Project[] = [
