@@ -164,6 +164,16 @@
 .about-layout { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 64px; }
 .about-copy > p { max-width: 640px; color: var(--muted); font-size: 18px; line-height: 1.8; }
 .about-artwork { min-height: 520px; }
+.about-detail-section { padding-top: 48px; padding-bottom: 48px; border-top: 1px solid var(--border); }
+.about-detail-section > h2 { margin: 0 0 24px; font-size: 32px; }
+.about-detail-list { display: grid; gap: 24px; }
+.about-detail-item { padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+.about-detail-item h3, .about-skill-group h3 { margin: 0 0 8px; font-size: 18px; }
+.about-detail-item p, .about-detail-item span, .about-detail-item li { color: var(--muted); font-size: 14px; line-height: 1.7; }
+.about-detail-item p { margin: 0 0 4px; }
+.about-detail-item span { display: block; }
+.about-detail-item ul { margin: 10px 0 0; padding-left: 18px; }
+.about-skill-group + .about-skill-group { margin-top: 24px; }
 .contact-page { max-width: 820px; min-height: 65vh; }
 .contact-lede { max-width: 640px; color: var(--muted); font-size: 20px; line-height: 1.8; }
 .contact-note { margin: 40px 0 24px; padding: 20px; border-left: 2px solid var(--accent); background: var(--surface); color: var(--muted); font-size: 13px; }

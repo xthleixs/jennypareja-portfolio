@@ -11,9 +11,9 @@ export const Route = createFileRoute("/work/$slug")({
     return { project };
   },
   head: ({ loaderData }) => {
-    const title = loaderData
-      ? `${loaderData.project.title} — Jenny Pareja | Marketing Designer`
-      : "Project — Jenny Pareja";
+    const title = loaderData?.project.title
+      ? `${loaderData.project.title} | Jenny Pareja`
+      : "Jenny Pareja | Marketing Student";
     const description = loaderData?.project.description ?? "Project case study by Jenny Pareja.";
     return {
       meta: [

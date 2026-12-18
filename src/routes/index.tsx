@@ -31,7 +31,7 @@ function Home() {
               {site.name} · {site.role}
             </Eyebrow>
             <h1>
-              Design that thinks. <em>Strategy that shows.</em>
+              Marketing student. <em>Learning by building.</em>
             </h1>
             <p>{site.bioLine}</p>
             <div className="hero-actions">
@@ -54,26 +54,29 @@ function Home() {
           The labels tell you what kind of work you're looking at and where it sits today.
         </p>
         <div className="category-guide">
-          <div>
+          <Link to="/work" hash="live" className="category-guide-link">
             <span>01</span>
             <h3>Live projects</h3>
-            <p>Projects developed beyond the classroom and used in real settings.</p>
-          </div>
-          <div>
+            <p>
+              Self-initiated projects developed from personal ideas and carried through to
+              execution.
+            </p>
+          </Link>
+          <Link to="/work" hash="class" className="category-guide-link">
             <span>02</span>
             <h3>Class work</h3>
             <p>Academic projects and collaborative coursework.</p>
-          </div>
-          <div>
+          </Link>
+          <Link to="/work" hash="mock" className="category-guide-link">
             <span>03</span>
             <h3>Mock projects</h3>
             <p>Self-directed concepts created to explore brand and campaign thinking.</p>
-          </div>
-          <div>
+          </Link>
+          <Link to="/work" hash="subcontract" className="category-guide-link">
             <span>04</span>
             <h3>Subcontract work</h3>
             <p>Selected support work, with confidential client details kept private.</p>
-          </div>
+          </Link>
         </div>
       </Section>
 
@@ -97,7 +100,7 @@ function Home() {
       <Section className="home-about">
         <div>
           <Eyebrow>A little about me</Eyebrow>
-          <h2>Marketing with a design lens.</h2>
+          <h2>Marketing through a creative lens.</h2>
         </div>
         <div>
           <p>{about.teaser}</p>

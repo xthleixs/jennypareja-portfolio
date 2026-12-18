@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { projects, categoryOrder, contact } from "@/data/content";
+import { projects, categoryOrder, contact, site } from "@/data/content";
 
 describe("portfolio content rules", () => {
+  it("uses the approved portfolio slogan", () => {
+    expect(site.tagline).toBe("Marketing student. Learning by building.");
+  });
+
   it("uses the four approved work categories", () => {
     expect(categoryOrder.map((item) => item.category)).toEqual([
       "live",

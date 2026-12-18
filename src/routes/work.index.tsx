@@ -6,12 +6,12 @@ import { Section, Eyebrow } from "@/components/site/Layout";
 export const Route = createFileRoute("/work/")({
   head: () => ({
     meta: [
-      { title: "Work — Jenny Pareja | Marketing Designer" },
+      { title: "Jenny Pareja | Marketing Student" },
       {
         name: "description",
         content: "Live projects, class work, mock projects, and subcontract work by Jenny Pareja.",
       },
-      { property: "og:title", content: "Work — Jenny Pareja | Marketing Designer" },
+      { property: "og:title", content: "Jenny Pareja | Marketing Student" },
       {
         property: "og:description",
         content: "Live projects, class work, mock projects, and subcontract work by Jenny Pareja.",
@@ -37,6 +37,7 @@ function Work() {
         return (
           <section
             key={category}
+            id={category}
             className="work-category"
             aria-labelledby={`category-${category}`}
           >

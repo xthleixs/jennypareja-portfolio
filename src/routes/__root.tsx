@@ -72,10 +72,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Jenny Pareja | Marketing Designer" },
-      { name: "description", content: "Portfolio of Jenny Pareja, marketing designer." },
+      { title: "Jenny Pareja | Marketing Student" },
+      { name: "description", content: "Portfolio of Jenny Pareja, Marketing Management student." },
       { name: "author", content: "Jenny Pareja" },
-      { property: "og:site_name", content: "Jenny Pareja | Marketing Designer" },
+      { property: "og:site_name", content: "Jenny Pareja | Marketing Student" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

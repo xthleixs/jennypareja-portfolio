@@ -10,6 +10,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <div className="project-card-meta">
           <span className="category-label">{project.categoryLabel}</span>
           <span className="project-status">{project.status}</span>
+          {project.period && <span className="project-period">{project.period}</span>}
         </div>
         <h3 className="project-title">
           {isSubcontract ? (

@@ -14,44 +14,49 @@ export interface Project {
   status: string;
   description: string;
   role: string;
+  period?: string;
   tags: string[];
   featured?: boolean;
   sections?: CaseStudySection[];
   externalLink?: { label: string; href: string };
 }
 
-export const categoryOrder: { category: ProjectCategory; heading: string; description: string }[] =
-  [
-    {
-      category: "live",
-      heading: "Live projects",
-      description: "Work developed beyond the classroom and used in real settings.",
-    },
-    {
-      category: "class",
-      heading: "Class work",
-      description: "Academic projects, research, and collaborative coursework.",
-    },
-    {
-      category: "mock",
-      heading: "Mock projects",
-      description: "Self-directed concepts built to explore brand and campaign thinking.",
-    },
-    {
-      category: "subcontract",
-      heading: "Subcontract work",
-      description: "Selected support work completed for other teams.",
-    },
-  ];
+export const categoryOrder: {
+  category: ProjectCategory;
+  heading: string;
+  description: string;
+}[] = [
+  {
+    category: "live",
+    heading: "Live projects",
+    description:
+      "Self-initiated projects developed from personal ideas and carried through to execution.",
+  },
+  {
+    category: "class",
+    heading: "Class work",
+    description: "Academic projects, research, and collaborative coursework.",
+  },
+  {
+    category: "mock",
+    heading: "Mock projects",
+    description: "Self-directed concepts built to explore brand and campaign thinking.",
+  },
+  {
+    category: "subcontract",
+    heading: "Subcontract work",
+    description: "Selected support work completed for other teams.",
+  },
+];
 
 export const site = {
   name: "Jenny Pareja",
-  title: "Jenny Pareja | Marketing Designer",
-  role: "Marketing Designer",
+  title: "Jenny Pareja | Marketing Student",
+  role: "Marketing Student",
   monogram: "JP",
-  tagline: "Design that thinks. Strategy that shows.",
+  tagline: "Marketing student. Learning by building.",
   bioLine:
-    "BSBA Marketing Management student designing brand campaigns that connect creative decisions with marketing strategy.",
+    "BSBA Marketing Management student at Cebu Technological University. Exploring marketing through design, digital projects, and hands-on work.",
 };
 
 export const projects: Project[] = [
@@ -209,24 +214,105 @@ export const projects: Project[] = [
     categoryLabel: "Subcontract work",
     status: "Selected support work",
     description:
-      "Subcontracted support across social media design, ad uploads, and process documentation.",
-    role: "Remote social media designer",
-    tags: ["Social media design", "Ad operations", "Process documentation"],
+      "Designed social media posts and uploaded ads on Meta Ads Manager and TikTok Ads Manager as a subcontractor for a client brand (name withheld).",
+    role: "Designer and Assistant, Social Media Management (Sub-contract)",
+    period: "October 2025 to October 2026",
+    tags: ["Social media design", "Meta Ads Manager", "TikTok Ads Manager"],
   },
 ];
 
 export const about = {
   intro: [
-    "I'm a BSBA Marketing Management student at Cebu Technological University, Main Campus, in Cebu.",
-    "I'm open to marketing designer roles focused on social media and graphic design.",
+    "I'm a Marketing Management student who brings creativity into the way I approach ideas and projects. From building digital experiences to developing brand concepts, I enjoy combining marketing principles with design to turn ideas into something tangible.",
   ],
   teaser:
-    "BSBA Marketing Management student at Cebu Technological University, interested in marketing design, social media, and graphic design.",
+    "I'm a Marketing Management student who brings creativity into the way I approach ideas and projects. From building digital experiences to developing brand concepts, I enjoy combining marketing principles with design to turn ideas into something tangible.",
+  education: [
+    {
+      institution: "Cebu Technological University, Main Campus",
+      qualification: "BSBA, Major in Marketing Management",
+      period: "2023 to present",
+    },
+    {
+      institution: "ACLC College of Mandaue",
+      qualification: "Senior High, Accountancy, Business, and Management strand",
+      period: "2021–2023",
+    },
+  ],
+  skills: {
+    professional: [
+      "Social Media Design",
+      "Brand Identity and Guidelines",
+      "Content Planning",
+      "Copywriting",
+      "Meta Ads Manager",
+      "TikTok Ads Manager",
+      "Canva",
+      "Social Media Management",
+      "Creative Brief Writing",
+      "Process Documentation and SOPs",
+    ],
+    soft: [
+      "Leadership",
+      "Time Management",
+      "Adaptability",
+      "Problem Solving",
+      "Communication Skills",
+    ],
+  },
+  certifications: [
+    {
+      name: "Write Impactful Briefs",
+      issuer: "Coursera",
+      date: "April 3, 2026",
+    },
+    {
+      name: "Social Media Management",
+      issuer: "Meta (via Coursera)",
+      date: "January 16, 2026",
+    },
+    {
+      name: "Canva Essentials",
+      issuer: "Canva Design School",
+      date: "December 5, 2025",
+    },
+    {
+      name: "Marketing with Canva",
+      issuer: "Canva Design School",
+      date: "November 28, 2025",
+    },
+    {
+      name: "Graphic Design Essentials",
+      issuer: "Canva Design School",
+      date: "November 21, 2025",
+    },
+  ],
+  experience: [
+    {
+      role: "Designer and Assistant, Social Media Management (Sub-contract)",
+      organization: "Client brand (name withheld)",
+      location: "Remote",
+      period: "October 2025 to October 2026",
+      responsibilities: [
+        "Designed social media posts for the client brand.",
+        "Uploaded ads on Meta Ads Manager and TikTok Ads Manager for the client brand.",
+      ],
+    },
+    {
+      role: "Team Leader",
+      organization: "PocketVault",
+      context: "Thesis project",
+    },
+    {
+      role: "Team Leader",
+      organization: "Reign Digital",
+      context: "Class project",
+    },
+  ],
 };
 
 export const contact = {
-  intro:
-    "I'm open to conversations about marketing designer roles in social media and graphic design.",
+  intro: "I'm a student looking for an OJT in marketing and social media. Reach me here.",
   email: "parejajenny13@gmail.com",
   linkedIn: "https://www.linkedin.com/in/jenny-pareja-236a39369/",
   instagram: "https://www.instagram.com/jensight_/",
