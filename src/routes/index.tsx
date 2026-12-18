@@ -97,7 +97,7 @@ function Home() {
       <Section className="home-about">
         <div>
           <Eyebrow>A little about me</Eyebrow>
-          <h2>Marketing with a design lens.</h2>
+          <h2>Marketing through a creative lens.</h2>
         </div>
         <div>
           <p>{about.teaser}</p>

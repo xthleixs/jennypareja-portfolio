@@ -224,7 +224,7 @@ export const about = {
     "I am interested in social media and graphic design.",
   ],
   teaser:
-    "BSBA Marketing Management student at Cebu Technological University, interested in marketing design, social media, and graphic design.",
+    "I'm a Marketing Management student who brings creativity into the way I approach ideas and projects. From building digital experiences to developing brand concepts, I enjoy combining marketing principles with design to turn ideas into something tangible.",
 };
 
 export const contact = {
