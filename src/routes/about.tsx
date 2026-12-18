@@ -100,7 +100,10 @@ function About() {
             {about.experience.map((item) => (
               <article className="about-detail-item" key={`${item.role}-${item.organization}`}>
                 <h3>{item.role}</h3>
-                <p>{item.organization}{item.context ? ` · ${item.context}` : ""}</p>
+                <p>
+                  {item.organization}
+                  {item.context ? ` · ${item.context}` : ""}
+                </p>
                 {item.location && <span>{item.location}</span>}
                 {item.period && <span>{item.period}</span>}
                 {item.responsibilities && (
