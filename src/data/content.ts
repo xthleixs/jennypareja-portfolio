@@ -20,27 +20,31 @@ export interface Project {
   externalLink?: { label: string; href: string };
 }
 
-export const categoryOrder: { category: ProjectCategory; heading: string; description: string }[] = [
-    {
+export const categoryOrder: {
+  category: ProjectCategory;
+  heading: string;
+  description: string;
+}[] = [
+  {
       category: "live",
-      heading: "Live projects",
-      description: "Work developed beyond the classroom and used in real settings.",
-    },
-    {
-      category: "class",
-      heading: "Class work",
-      description: "Academic projects, research, and collaborative coursework.",
-    },
-    {
-      category: "mock",
-      heading: "Mock projects",
-      description: "Self-directed concepts built to explore brand and campaign thinking.",
-    },
-    {
-      category: "subcontract",
-      heading: "Subcontract work",
-      description: "Selected support work completed for other teams.",
-    },
+    heading: "Live projects",
+    description: "Work developed beyond the classroom and used in real settings.",
+  },
+  {
+    category: "class",
+    heading: "Class work",
+    description: "Academic projects, research, and collaborative coursework.",
+  },
+  {
+    category: "mock",
+    heading: "Mock projects",
+    description: "Self-directed concepts built to explore brand and campaign thinking.",
+  },
+  {
+    category: "subcontract",
+    heading: "Subcontract work",
+    description: "Selected support work completed for other teams.",
+  },
   ];
 
 export const site = {
@@ -49,8 +53,7 @@ export const site = {
   role: "Marketing Student",
   monogram: "JP",
   tagline: "Design that thinks. Strategy that shows.",
-  bioLine:
-    "BSBA Marketing Management student learning through brand and social media projects.",
+  bioLine: "BSBA Marketing Management student learning through brand and social media projects.",
 };
 
 export const projects: Project[] = [
