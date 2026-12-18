@@ -26,6 +26,7 @@ describe("portfolio content rules", () => {
     expect(contact.email).toBe("parejajenny13@gmail.com");
     expect(contact.linkedIn).toBe("https://www.linkedin.com/in/jenny-pareja-236a39369/");
     expect(contact.instagram).toBe("https://www.instagram.com/jensight_/");
+    expect(contact.intro).toBe("I'm a student looking for an OJT in marketing and social media. Reach me here.");
   });
 
   it("does not publish placeholder contact details", () => {

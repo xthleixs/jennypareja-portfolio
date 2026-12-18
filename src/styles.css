@@ -198,3 +198,12 @@
 @media (prefers-reduced-motion: reduce) {
   .button:hover, .project-card:hover { transform: none; }
 }
+
+.contact-links { display: grid; gap: 12px; margin: 40px 0 32px; max-width: 620px; }
+.contact-link-row { display: grid; grid-template-columns: 24px 110px minmax(0, 1fr); align-items: center; gap: 14px; padding: 18px 20px; border: 1px solid var(--border); background: var(--surface); color: var(--text); text-decoration: none; transition: border-color 160ms ease, color 160ms ease; }
+.contact-link-row:hover { border-color: var(--accent); color: var(--accent); }
+.contact-link-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.contact-link-row svg { width: 20px; height: 20px; color: var(--accent); }
+.contact-link-label { font-size: 14px; font-weight: 500; }
+.contact-link-value { min-width: 0; overflow-wrap: anywhere; color: var(--muted); font-size: 14px; }
+@media (max-width: 480px) { .contact-link-row { grid-template-columns: 22px 1fr; gap: 8px 12px; } .contact-link-value { grid-column: 2; } }
