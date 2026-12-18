@@ -14,6 +14,7 @@ export interface Project {
   status: string;
   description: string;
   role: string;
+  period?: string;
   tags: string[];
   featured?: boolean;
   sections?: CaseStudySection[];
@@ -213,9 +214,10 @@ export const projects: Project[] = [
     categoryLabel: "Subcontract work",
     status: "Selected support work",
     description:
-      "Subcontracted support across social media design, ad uploads, and process documentation.",
-    role: "Remote social media designer",
-    tags: ["Social media design", "Ad operations", "Process documentation"],
+      "Designed social media posts and uploaded ads on Meta Ads Manager and TikTok Ads Manager as a subcontractor for a client brand (name withheld).",
+    role: "Designer and Assistant, Social Media Management (Sub-contract)",
+    period: "October 2025 to October 2026",
+    tags: ["Social media design", "Meta Ads Manager", "TikTok Ads Manager"],
   },
 ];
 
