@@ -22,8 +22,12 @@ function NotFoundComponent() {
         <h1 className="page-title">This page wandered off.</h1>
         <p className="section-intro">The page you're looking for doesn't exist or has moved.</p>
         <div className="hero-actions">
-          <Link to="/" className="button button-primary">Go home</Link>
-          <Link to="/work" className="button button-secondary">See my work</Link>
+          <Link to="/" className="button button-primary">
+            Go home
+          </Link>
+          <Link to="/work" className="button button-secondary">
+            See my work
+          </Link>
         </div>
       </div>
     </section>
@@ -54,7 +58,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
           >
             Try again
           </button>
-          <a href="/" className="button button-secondary">Go home</a>
+          <a href="/" className="button button-secondary">
+            Go home
+          </a>
         </div>
       </div>
     </section>

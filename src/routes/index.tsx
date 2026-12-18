@@ -7,7 +7,11 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: site.title },
-      { name: "description", content: "Portfolio of Jenny Pareja, BSBA Marketing Management student interested in marketing design, social media, and graphic design." },
+      {
+        name: "description",
+        content:
+          "Portfolio of Jenny Pareja, BSBA Marketing Management student interested in marketing design, social media, and graphic design.",
+      },
       { property: "og:title", content: site.title },
       { property: "og:description", content: site.tagline },
       { property: "og:type", content: "website" },
@@ -23,12 +27,20 @@ function Home() {
       <section className="hero-section">
         <div className="hero-inner">
           <div className="hero-copy">
-            <Eyebrow>{site.name} · {site.role}</Eyebrow>
-            <h1>Design that thinks. <em>Strategy that shows.</em></h1>
+            <Eyebrow>
+              {site.name} · {site.role}
+            </Eyebrow>
+            <h1>
+              Design that thinks. <em>Strategy that shows.</em>
+            </h1>
             <p>{site.bioLine}</p>
             <div className="hero-actions">
-              <Link to="/work" className="button button-primary">View work</Link>
-              <Link to="/contact" className="button button-secondary">Get in touch</Link>
+              <Link to="/work" className="button button-primary">
+                View work
+              </Link>
+              <Link to="/contact" className="button button-secondary">
+                Get in touch
+              </Link>
             </div>
           </div>
           <MonogramPanel className="hero-artwork" />
@@ -38,30 +50,60 @@ function Home() {
       <Section className="reading-section">
         <Eyebrow>Portfolio guide</Eyebrow>
         <h2>How to read my work</h2>
-        <p className="section-intro">The labels tell you what kind of work you're looking at and where it sits today.</p>
+        <p className="section-intro">
+          The labels tell you what kind of work you're looking at and where it sits today.
+        </p>
         <div className="category-guide">
-          <div><span>01</span><h3>Live projects</h3><p>Projects developed beyond the classroom and used in real settings.</p></div>
-          <div><span>02</span><h3>Class work</h3><p>Academic projects and collaborative coursework.</p></div>
-          <div><span>03</span><h3>Mock projects</h3><p>Self-directed concepts created to explore brand and campaign thinking.</p></div>
-          <div><span>04</span><h3>Subcontract work</h3><p>Selected support work, with confidential client details kept private.</p></div>
+          <div>
+            <span>01</span>
+            <h3>Live projects</h3>
+            <p>Projects developed beyond the classroom and used in real settings.</p>
+          </div>
+          <div>
+            <span>02</span>
+            <h3>Class work</h3>
+            <p>Academic projects and collaborative coursework.</p>
+          </div>
+          <div>
+            <span>03</span>
+            <h3>Mock projects</h3>
+            <p>Self-directed concepts created to explore brand and campaign thinking.</p>
+          </div>
+          <div>
+            <span>04</span>
+            <h3>Subcontract work</h3>
+            <p>Selected support work, with confidential client details kept private.</p>
+          </div>
         </div>
       </Section>
 
       <Section>
         <div className="section-heading-row">
-          <div><Eyebrow>Selected projects</Eyebrow><h2>Featured work</h2></div>
-          <Link to="/work" className="text-link">All work ↗</Link>
+          <div>
+            <Eyebrow>Selected projects</Eyebrow>
+            <h2>Featured work</h2>
+          </div>
+          <Link to="/work" className="text-link">
+            All work ↗
+          </Link>
         </div>
         <div className="project-grid">
-          {featured.map((project) => <ProjectCard key={project.slug} project={project} />)}
+          {featured.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
+          ))}
         </div>
       </Section>
 
       <Section className="home-about">
-        <div><Eyebrow>A little about me</Eyebrow><h2>Marketing with a design lens.</h2></div>
+        <div>
+          <Eyebrow>A little about me</Eyebrow>
+          <h2>Marketing with a design lens.</h2>
+        </div>
         <div>
           <p>{about.teaser}</p>
-          <Link to="/about" className="text-link">More about me ↗</Link>
+          <Link to="/about" className="text-link">
+            More about me ↗
+          </Link>
         </div>
       </Section>
 
@@ -70,7 +112,9 @@ function Home() {
           <Eyebrow>Start a conversation</Eyebrow>
           <h2>Have a project or role in mind?</h2>
           <p>I'm open to marketing designer roles in social media and graphic design.</p>
-          <Link to="/contact" className="button button-primary">Get in touch</Link>
+          <Link to="/contact" className="button button-primary">
+            Get in touch
+          </Link>
         </div>
       </Section>
     </>

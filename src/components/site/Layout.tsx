@@ -39,7 +39,9 @@ export function Header() {
   const [open, setOpen] = useState(false);
   return (
     <header className="site-header">
-      <a href="#main" className="skip-link">Skip to content</a>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <div className="site-header-inner">
         <Link to="/" className="brand-mark" aria-label={`${site.name}, home`}>
           <span className="brand-monogram">{site.monogram}</span>
@@ -55,7 +57,11 @@ export function Header() {
           >
             {open ? "Close" : "Menu"}
           </button>
-          <nav id="site-nav" aria-label="Main navigation" className={open ? "site-nav is-open" : "site-nav"}>
+          <nav
+            id="site-nav"
+            aria-label="Main navigation"
+            className={open ? "site-nav is-open" : "site-nav"}
+          >
             {nav.map((item) => (
               <Link
                 key={item.to}
@@ -86,7 +92,13 @@ export function Footer() {
   );
 }
 
-export function Section({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+export function Section({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   return <section className={`page-section ${className}`}>{children}</section>;
 }
 

@@ -3,7 +3,12 @@ import { projects, categoryOrder } from "@/data/content";
 
 describe("portfolio content rules", () => {
   it("uses the four approved work categories", () => {
-    expect(categoryOrder.map((item) => item.category)).toEqual(["live", "class", "mock", "subcontract"]);
+    expect(categoryOrder.map((item) => item.category)).toEqual([
+      "live",
+      "class",
+      "mock",
+      "subcontract",
+    ]);
   });
 
   it("keeps Likha Attelier unpublished", () => {
@@ -24,7 +29,9 @@ describe("portfolio content rules", () => {
   it("does not include empty case-study sections", () => {
     for (const project of projects) {
       for (const section of project.sections ?? []) {
-        expect((section.paragraphs?.length ?? 0) + (section.bullets?.length ?? 0)).toBeGreaterThan(0);
+        expect((section.paragraphs?.length ?? 0) + (section.bullets?.length ?? 0)).toBeGreaterThan(
+          0,
+        );
       }
     }
   });

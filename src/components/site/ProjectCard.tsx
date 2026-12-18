@@ -12,14 +12,20 @@ export function ProjectCard({ project }: { project: Project }) {
           <span className="project-status">{project.status}</span>
         </div>
         <h3 className="project-title">
-          {isSubcontract ? project.title : (
-            <Link to="/work/$slug" params={{ slug: project.slug }}>{project.title}</Link>
+          {isSubcontract ? (
+            project.title
+          ) : (
+            <Link to="/work/$slug" params={{ slug: project.slug }}>
+              {project.title}
+            </Link>
           )}
         </h3>
         <p className="project-description">{project.description}</p>
         <p className="project-role">{project.role}</p>
         <ul className="tag-list" aria-label="Project tags">
-          {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
+          {project.tags.map((tag) => (
+            <li key={tag}>{tag}</li>
+          ))}
         </ul>
       </div>
       {!isSubcontract && (
