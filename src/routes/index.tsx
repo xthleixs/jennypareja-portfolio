@@ -58,8 +58,8 @@ function Home() {
             <span>01</span>
             <h3>Live projects</h3>
             <p>
-              Self-initiated projects developed from personal ideas and carried
-              through to execution.
+              Self-initiated projects developed from personal ideas and carried through to
+              execution.
             </p>
           </Link>
           <Link to="/work" hash="class" className="category-guide-link">
