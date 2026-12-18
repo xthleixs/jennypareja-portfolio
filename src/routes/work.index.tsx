@@ -37,6 +37,7 @@ function Work() {
         return (
           <section
             key={category}
+            id={category}
             className="work-category"
             aria-labelledby={`category-${category}`}
           >
