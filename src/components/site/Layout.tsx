@@ -44,7 +44,13 @@ export function Header() {
       </a>
       <div className="site-header-inner">
         <Link to="/" className="brand-mark" aria-label={`${site.name}, home`}>
-          <img src="/jp-monogram.png" alt="" width={42} height={42} className="brand-monogram" />
+          <img
+            src="/jp-monogram.png"
+            alt=""
+            width={42}
+            height={42}
+            className="brand-monogram"
+          />
           <span className="brand-name">{site.name}</span>
         </Link>
         <div className="header-actions">
