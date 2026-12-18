@@ -52,7 +52,7 @@ export const site = {
   title: "Jenny Pareja | Marketing Student",
   role: "Marketing Student",
   monogram: "JP",
-  tagline: "Design that thinks. Strategy that shows.",
+  tagline: "Marketing student. Learning by building.",
   bioLine: "BSBA Marketing Management student learning through brand and social media projects.",
 };
 
