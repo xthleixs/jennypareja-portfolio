@@ -28,7 +28,8 @@ export const categoryOrder: {
   {
     category: "live",
     heading: "Live projects",
-    description: "Self-initiated projects developed from personal ideas and carried through to execution.",
+    description:
+      "Self-initiated projects developed from personal ideas and carried through to execution.",
   },
   {
     category: "class",
