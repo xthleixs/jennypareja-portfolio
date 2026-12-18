@@ -26,7 +26,7 @@ export const categoryOrder: {
   description: string;
 }[] = [
   {
-      category: "live",
+    category: "live",
     heading: "Live projects",
     description: "Work developed beyond the classroom and used in real settings.",
   },
@@ -45,7 +45,7 @@ export const categoryOrder: {
     heading: "Subcontract work",
     description: "Selected support work completed for other teams.",
   },
-  ];
+];
 
 export const site = {
   name: "Jenny Pareja",
