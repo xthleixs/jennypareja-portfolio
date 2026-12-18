@@ -5,13 +5,13 @@ import { Section, Eyebrow, MonogramPanel } from "@/components/site/Layout";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About — Jenny Pareja | Marketing Designer" },
+      { title: "Jenny Pareja | Marketing Student" },
       {
         name: "description",
         content:
           "About Jenny Pareja, BSBA Marketing Management student at Cebu Technological University, Main Campus.",
       },
-      { property: "og:title", content: "About — Jenny Pareja | Marketing Designer" },
+      { property: "og:title", content: "Jenny Pareja | Marketing Student" },
       {
         property: "og:description",
         content:

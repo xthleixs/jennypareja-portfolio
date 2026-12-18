@@ -110,7 +110,7 @@ export function MonogramPanel({ className = "" }: { className?: string }) {
   return (
     <div className={`monogram-panel ${className}`} aria-label="JP monogram artwork">
       <span aria-hidden="true">JP</span>
-      <span className="monogram-caption">Jenny Pareja · Marketing Designer</span>
+      <span className="monogram-caption">JENNY PAREJA · MARKETING STUDENT</span>
     </div>
   );
 }

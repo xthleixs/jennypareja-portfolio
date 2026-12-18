@@ -46,12 +46,12 @@ export const categoryOrder: { category: ProjectCategory; heading: string; descri
 
 export const site = {
   name: "Jenny Pareja",
-  title: "Jenny Pareja | Marketing Designer",
-  role: "Marketing Designer",
+  title: "Jenny Pareja | Marketing Student",
+  role: "Marketing Student",
   monogram: "JP",
   tagline: "Design that thinks. Strategy that shows.",
   bioLine:
-    "BSBA Marketing Management student designing brand campaigns that connect creative decisions with marketing strategy.",
+    "BSBA Marketing Management student learning through brand and social media projects.",
 };
 
 export const projects: Project[] = [
@@ -218,7 +218,7 @@ export const projects: Project[] = [
 export const about = {
   intro: [
     "I'm a BSBA Marketing Management student at Cebu Technological University, Main Campus, in Cebu.",
-    "I'm open to marketing designer roles focused on social media and graphic design.",
+    "I am interested in social media and graphic design.",
   ],
   teaser:
     "BSBA Marketing Management student at Cebu Technological University, interested in marketing design, social media, and graphic design.",
