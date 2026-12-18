@@ -226,7 +226,7 @@ export const about = {
 
 export const contact = {
   intro:
-    "I'm open to conversations about marketing designer roles in social media and graphic design.",
+    "I'm a student looking for an OJT in marketing and social media. Reach me here.",
   email: "parejajenny13@gmail.com",
   linkedIn: "https://www.linkedin.com/in/jenny-pareja-236a39369/",
   instagram: "https://www.instagram.com/jensight_/",
