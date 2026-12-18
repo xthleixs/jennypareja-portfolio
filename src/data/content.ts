@@ -65,7 +65,6 @@ export const projects: Project[] = [
     description: "A personal music-learning web application for exploring music theory, piano, guitar, and ear training.",
     role: "Builder",
     tags: ["Web application", "Music learning", "Product building"],
-    featured: true,
     sections: [
       { heading: "Overview", paragraphs: ["Any Lab is a personal project focused on creating a place to learn and practise music skills."] },
       { heading: "My role", bullets: ["Product concept and application building"] },
