@@ -70,9 +70,8 @@
 .brand-mark, .header-actions, .site-nav { display: flex; align-items: center; }
 .brand-mark { gap: 12px; }
 .brand-monogram {
-  display: grid; place-items: center; width: 42px; height: 42px;
-  border: 1px solid var(--accent); border-radius: 50%;
-  color: var(--accent); font-family: var(--font-display); font-size: 22px;
+  display: block; flex-shrink: 0; width: 42px; height: 42px;
+  object-fit: contain;
 }
 .brand-name { font-size: 13px; letter-spacing: .08em; }
 .header-actions { gap: 26px; }
