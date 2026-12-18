@@ -9,14 +9,12 @@ export const Route = createFileRoute("/contact")({
       { title: "Jenny Pareja | Marketing Student" },
       {
         name: "description",
-        content:
-          "Contact Jenny Pareja about marketing and social media.",
+        content: "Contact Jenny Pareja about marketing and social media.",
       },
       { property: "og:title", content: "Jenny Pareja | Marketing Student" },
       {
         property: "og:description",
-        content:
-          "Contact Jenny Pareja about marketing and social media.",
+        content: "Contact Jenny Pareja about marketing and social media.",
       },
       { property: "og:type", content: "website" },
     ],

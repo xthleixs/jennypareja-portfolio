@@ -20,8 +20,7 @@ export interface Project {
   externalLink?: { label: string; href: string };
 }
 
-export const categoryOrder: { category: ProjectCategory; heading: string; description: string }[] =
-  [
+export const categoryOrder: { category: ProjectCategory; heading: string; description: string }[] = [
     {
       category: "live",
       heading: "Live projects",
@@ -225,8 +224,7 @@ export const about = {
 };
 
 export const contact = {
-  intro:
-    "I'm a student looking for an OJT in marketing and social media. Reach me here.",
+  intro: "I'm a student looking for an OJT in marketing and social media. Reach me here.",
   email: "parejajenny13@gmail.com",
   linkedIn: "https://www.linkedin.com/in/jenny-pareja-236a39369/",
   instagram: "https://www.instagram.com/jensight_/",
