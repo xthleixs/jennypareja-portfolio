@@ -227,6 +227,9 @@ export const about = {
 export const contact = {
   intro:
     "I'm open to conversations about marketing designer roles in social media and graphic design.",
+  email: "parejajenny13@gmail.com",
+  linkedIn: "https://www.linkedin.com/in/jenny-pareja-236a39369/",
+  instagram: "https://www.instagram.com/jensight_/",
 };
 
 export const nav = [

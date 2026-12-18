@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { projects, categoryOrder } from "@/data/content";
+import { projects, categoryOrder, contact } from "@/data/content";
 
 describe("portfolio content rules", () => {
   it("uses the four approved work categories", () => {
@@ -20,6 +20,12 @@ describe("portfolio content rules", () => {
     expect(subcontract).toBeDefined();
     expect(subcontract?.sections).toBeUndefined();
     expect(subcontract?.externalLink).toBeUndefined();
+  });
+
+  it("provides the approved contact links", () => {
+    expect(contact.email).toBe("parejajenny13@gmail.com");
+    expect(contact.linkedIn).toBe("https://www.linkedin.com/in/jenny-pareja-236a39369/");
+    expect(contact.instagram).toBe("https://www.instagram.com/jensight_/");
   });
 
   it("does not publish placeholder contact details", () => {

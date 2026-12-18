@@ -29,7 +29,23 @@ function Contact() {
       <Eyebrow>Contact</Eyebrow>
       <h1 className="page-title">Let's talk about good work.</h1>
       <p className="contact-lede">{contact.intro}</p>
-      <p className="contact-note">Contact details will be added here.</p>
+      <div className="contact-note">
+        {contact.email && (
+          <a className="text-link" href={"mailto:" + contact.email}>
+            Email Jenny
+          </a>
+        )}
+        {contact.linkedIn && (
+          <a className="text-link" href={contact.linkedIn} target="_blank" rel="noreferrer">
+            LinkedIn
+          </a>
+        )}
+        {contact.instagram && (
+          <a className="text-link" href={contact.instagram} target="_blank" rel="noreferrer">
+            Instagram
+          </a>
+        )}
+      </div>
       <Link to="/work" className="text-link">
         Explore selected work ↗
       </Link>
