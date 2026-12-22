@@ -31,7 +31,7 @@ function Home() {
               {site.name} · {site.role}
             </Eyebrow>
             <h1>
-              Marketing student. <em>Learning by building.</em>
+              Creating with purpose. <em>Learning through practice.</em>
             </h1>
             <p>{site.bioLine}</p>
             <div className="hero-actions">
