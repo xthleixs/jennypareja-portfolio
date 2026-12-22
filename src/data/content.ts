@@ -24,6 +24,7 @@ export interface CaseStudy {
   statement: string;
   meta: string;
   summary: string[];
+  summaryLink?: { label: string; href: string };
   gallery: ProjectImage[];
 }
 
@@ -220,6 +221,10 @@ export const projects: Project[] = [
         "SOLV is a Filipino focus drink concept for tired Gen Z students and creatives. I developed its name, brand identity, packaging direction, and a 12-post Instagram campaign that builds a connection with the audience before revealing the product.",
         "The campaign takes inspiration from a launch style that uses minimal typography, visual restraint, and product suspense. I adapted that approach into a shorter, more cohesive story designed for a brand starting without an established audience.",
       ],
+      summaryLink: {
+        label: "@solv_na_solv",
+        href: "https://www.instagram.com/solv_na_solv/",
+      },
       gallery: [
         {
           src: "/__l5e/assets-v1/68ff5534-dead-4c4e-9173-c8686b3668f3/solv-desktop-header.png",
@@ -302,16 +307,6 @@ export const projects: Project[] = [
           "Reduced the label to about 60% of the pouch face so the kraft shows and it reads as a real product. Dropped single-serve sachets for loose powder with a scoop, to match the eco-friendly positioning.",
           "Reused layout structures from my earlier client work for the reveal posts, rebuilt entirely with SOLV’s palette, product and copy.",
         ],
-      },
-      {
-        heading: "Outcome",
-        linkedParagraph: {
-          before:
-            "SOLV is a concept project. The full 12-post campaign has now been published on Instagram at ",
-          label: "@solv_na_solv",
-          href: "https://www.instagram.com/solv_na_solv/",
-          after: ".",
-        },
       },
       {
         heading: "If I Ran This as a Real Launch",
