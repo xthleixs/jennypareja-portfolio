@@ -3,7 +3,7 @@ import { projects, categoryOrder, contact, site } from "@/data/content";
 
 describe("portfolio content rules", () => {
   it("uses the approved portfolio slogan", () => {
-    expect(site.tagline).toBe("Marketing student. Learning by building.");
+    expect(site.tagline).toBe("Creating with purpose. Learning through practice.");
   });
 
   it("uses the four approved work categories", () => {
