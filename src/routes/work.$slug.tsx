@@ -65,6 +65,19 @@ function CaseStudy() {
                 {paragraph}
               </p>
             ))}
+            {project.caseStudy.summaryLink && (
+              <p className="case-study-lede">
+                Instagram:{" "}
+                <a
+                  href={project.caseStudy.summaryLink.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-link"
+                >
+                  {project.caseStudy.summaryLink.label}
+                </a>
+              </p>
+            )}
           </>
         ) : (
           <>
