@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { about } from "@/data/content";
 import { Section, Eyebrow, MonogramPanel } from "@/components/site/Layout";
 
@@ -33,6 +33,9 @@ function About() {
           {about.intro.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
+          <Link to="/contact" className="text-link about-contact-link">
+            Get in touch ↗
+          </Link>
         </div>
         <MonogramPanel className="about-artwork" />
       </Section>
