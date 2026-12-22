@@ -1,6 +1,8 @@
+import { Fragment } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { projects } from "@/data/content";
 import { Section, Eyebrow } from "@/components/site/Layout";
+import { ProjectImage } from "@/components/site/ProjectImage";
 
 export const Route = createFileRoute("/work/$slug")({
   loader: ({ params }) => {
@@ -11,10 +13,14 @@ export const Route = createFileRoute("/work/$slug")({
     return { project };
   },
   head: ({ loaderData }) => {
-    const title = loaderData?.project.title
-      ? `${loaderData.project.title} | Jenny Pareja`
+    const project = loaderData?.project;
+    const title = project
+      ? `${project.caseStudy?.title ?? project.title} | Jenny Pareja`
       : "Jenny Pareja | Marketing Student";
-    const description = loaderData?.project.description ?? "Project case study by Jenny Pareja.";
+    const description =
+      project?.caseStudy?.summary[0] ??
+      project?.description ??
+      "Project case study by Jenny Pareja.";
     return {
       meta: [
         { title },
@@ -22,6 +28,7 @@ export const Route = createFileRoute("/work/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary" },
       ],
     };
   },
@@ -44,36 +51,89 @@ function CaseStudy() {
         ← All work
       </Link>
       <div className="case-study-heading">
-        <Eyebrow>
-          {project.categoryLabel} · {project.status}
-        </Eyebrow>
-        <h1 className="page-title">{project.title}</h1>
-        <p className="case-study-lede">{project.description}</p>
-        <p className="case-study-role">My role: {project.role}</p>
-        <ul className="tag-list">
-          {project.tags.map((tag) => (
-            <li key={tag}>{tag}</li>
-          ))}
-        </ul>
+        {project.caseStudy ? (
+          <>
+            <h1 className="page-title">{project.caseStudy.title}</h1>
+            <p className="case-study-statement">
+              <strong>{project.caseStudy.statement}</strong>
+            </p>
+            <p className="case-study-meta">
+              <em>{project.caseStudy.meta}</em>
+            </p>
+            {project.caseStudy.summary.map((paragraph) => (
+              <p key={paragraph} className="case-study-lede">
+                {paragraph}
+              </p>
+            ))}
+          </>
+        ) : (
+          <>
+            <Eyebrow>
+              {project.categoryLabel} · {project.status}
+            </Eyebrow>
+            <h1 className="page-title">{project.title}</h1>
+            <p className="case-study-lede">{project.description}</p>
+            <p className="case-study-role">My role: {project.role}</p>
+            <ul className="tag-list">
+              {project.tags.map((tag) => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </ul>
+          </>
+        )}
       </div>
+      {project.featureImage && (
+        <ProjectImage image={project.featureImage} placement="feature" eager />
+      )}
       {project.sections
         ?.filter(
-          (section) => (section.paragraphs?.length ?? 0) > 0 || (section.bullets?.length ?? 0) > 0,
+          (section) =>
+            (section.paragraphs?.length ?? 0) > 0 ||
+            (section.bullets?.length ?? 0) > 0 ||
+            Boolean(section.linkedParagraph),
         )
         .map((section) => (
-          <section key={section.heading} className="case-study-section">
-            <h2>{section.heading}</h2>
-            {section.paragraphs?.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-            {section.bullets && section.bullets.length > 0 && (
-              <ul>
-                {section.bullets.map((bullet) => (
-                  <li key={bullet}>{bullet}</li>
+          <Fragment key={section.heading}>
+            <section className="case-study-section">
+              <h2>{section.heading}</h2>
+              <div>
+                {section.paragraphs?.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
                 ))}
-              </ul>
+                {section.linkedParagraph && (
+                  <p>
+                    {section.linkedParagraph.before}
+                    <a
+                      href={section.linkedParagraph.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-link"
+                    >
+                      {section.linkedParagraph.label}
+                    </a>
+                    {section.linkedParagraph.after}
+                  </p>
+                )}
+                {section.bullets && section.bullets.length > 0 && (
+                  <ul>
+                    {section.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </section>
+            {project.caseStudy && section.heading === "The Campaign Arc" && (
+              <section className="case-study-gallery" aria-labelledby="campaign-gallery-heading">
+                <h2 id="campaign-gallery-heading">Campaign screenshots</h2>
+                <div className="case-study-gallery-grid">
+                  {project.caseStudy.gallery.map((image) => (
+                    <ProjectImage key={image.label} image={image} placement="gallery" />
+                  ))}
+                </div>
+              </section>
             )}
-          </section>
+          </Fragment>
         ))}
       {project.externalLink && (
         <a

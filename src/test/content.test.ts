@@ -39,9 +39,11 @@ describe("portfolio content rules", () => {
   it("does not include empty case-study sections", () => {
     for (const project of projects) {
       for (const section of project.sections ?? []) {
-        expect((section.paragraphs?.length ?? 0) + (section.bullets?.length ?? 0)).toBeGreaterThan(
-          0,
-        );
+        expect(
+          (section.paragraphs?.length ?? 0) +
+            (section.bullets?.length ?? 0) +
+            (section.linkedParagraph ? 1 : 0),
+        ).toBeGreaterThan(0);
       }
     }
   });

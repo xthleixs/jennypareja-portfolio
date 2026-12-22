@@ -1,11 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import type { Project } from "@/data/content";
+import { ProjectImage } from "@/components/site/ProjectImage";
 
 export function ProjectCard({ project }: { project: Project }) {
   const isSubcontract = project.category === "subcontract";
 
   return (
     <article className={`project-card ${isSubcontract ? "project-card-text-only" : ""}`}>
+      {project.featureImage && <ProjectImage image={project.featureImage} placement="card" />}
       <div className="project-card-content">
         <div className="project-card-meta">
           <span className="category-label">{project.categoryLabel}</span>

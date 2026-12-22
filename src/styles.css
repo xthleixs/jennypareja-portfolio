@@ -155,7 +155,23 @@
 .back-link { display: inline-block; margin-bottom: 56px; color: var(--accent); font-size: 13px; }
 .case-study-heading { padding-bottom: 40px; border-bottom: 1px solid var(--border); }
 .case-study-lede { max-width: 680px; color: var(--muted); font-size: 19px; line-height: 1.7; }
+.case-study-statement { max-width: 720px; margin-bottom: 18px; font-size: 19px; font-weight: 600; line-height: 1.6; }
+.case-study-meta { max-width: 680px; margin-bottom: 28px; color: var(--muted); font-size: 14px; font-style: italic; line-height: 1.7; }
 .case-study-role { font-size: 13px; }
+.project-image { margin: 0; }
+.project-image-frame { overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+.project-image-feature { margin: 36px 0 8px; }
+.project-image-card { margin-bottom: 22px; }
+.project-image-desktop .project-image-frame { aspect-ratio: 16 / 10; }
+.project-image-mobile .project-image-frame { aspect-ratio: 9 / 16; }
+.project-image-feature .project-image-frame { aspect-ratio: 4 / 3; }
+.project-image-frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.project-image-placeholder { height: 100%; display: grid; place-items: center; padding: 24px; color: var(--accent); text-align: center; }
+.project-image-placeholder span { font-size: 10px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
+.project-image figcaption { margin-top: 10px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.case-study-gallery { padding: 34px 0; border-bottom: 1px solid var(--border); }
+.case-study-gallery > h2 { margin: 0 0 24px; font-size: 30px; }
+.case-study-gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 24px; }
 .case-study-section { display: grid; grid-template-columns: 220px 1fr; gap: 30px; padding: 34px 0; border-bottom: 1px solid var(--border); }
 .case-study-section h2 { margin: 0; font-size: 30px; }
 .case-study-section p, .case-study-section li { color: var(--muted); font-size: 14px; line-height: 1.8; }
@@ -203,6 +219,7 @@
   .contact-band { padding: 40px 20px; }
   .work-category-heading h2 { font-size: 36px; }
   .case-study-section { grid-template-columns: 1fr; gap: 12px; }
+  .case-study-gallery-grid { grid-template-columns: 1fr; }
   .site-footer-inner { padding: 26px 0; align-items: flex-start; flex-direction: column; gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {

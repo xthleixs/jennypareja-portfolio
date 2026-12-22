@@ -1,9 +1,30 @@
 export type ProjectCategory = "live" | "class" | "mock" | "subcontract";
 
+export interface ProjectImage {
+  src?: string;
+  alt: string;
+  label: string;
+  format: "desktop" | "mobile" | "feature";
+}
+
 export interface CaseStudySection {
   heading: string;
   paragraphs?: string[];
   bullets?: string[];
+  linkedParagraph?: {
+    before: string;
+    label: string;
+    href: string;
+    after: string;
+  };
+}
+
+export interface CaseStudy {
+  title: string;
+  statement: string;
+  meta: string;
+  summary: string[];
+  gallery: ProjectImage[];
 }
 
 export interface Project {
@@ -18,6 +39,8 @@ export interface Project {
   tags: string[];
   featured?: boolean;
   sections?: CaseStudySection[];
+  caseStudy?: CaseStudy;
+  featureImage?: ProjectImage;
   externalLink?: { label: string; href: string };
 }
 
@@ -176,33 +199,127 @@ export const projects: Project[] = [
     title: "SOLV",
     category: "mock",
     categoryLabel: "Mock project",
-    status: "Concept project",
+    status: "Concept project · Campaign published on Instagram",
     description:
-      "A mock Filipino Gen Z energy and focus drink brand with a tropical visual direction and Taglish voice.",
+      "A Filipino focus drink concept built around “solve na,” with a tropical identity and a suspense-led 12-post Instagram campaign.",
     role: "Brand and campaign designer",
     tags: ["Brand identity", "Creative direction", "Taglish copywriting", "Instagram campaign"],
     featured: true,
+    featureImage: {
+      label: "Feature image — cropped mobile photo showing all 12 posts.",
+      alt: "SOLV Instagram campaign on mobile, cropped to show all 12 posts.",
+      format: "feature",
+    },
+    caseStudy: {
+      title: "SOLV: Brand Awareness Campaign",
+      statement:
+        "A focus drink concept built around a familiar Filipino expression, an eco-conscious lifestyle direction, and a suspense-led social media launch.",
+      meta: "Mock project · Brand development · Social media design · Campaign strategy · Canva, Instagram",
+      summary: [
+        "SOLV is a Filipino focus drink concept for tired Gen Z students and creatives. I developed its name, brand identity, packaging direction, and a 12-post Instagram campaign that builds a connection with the audience before revealing the product.",
+        "The campaign takes inspiration from a launch style that uses minimal typography, visual restraint, and product suspense. I adapted that approach into a shorter, more cohesive story designed for a brand starting without an established audience.",
+      ],
+      gallery: [
+        {
+          label: "Desktop image 1 — brand name and latest 5 posts.",
+          alt: "SOLV on desktop showing the brand name and latest five campaign posts.",
+          format: "desktop",
+        },
+        {
+          label: "Desktop image 2 — the rest of the posts.",
+          alt: "SOLV on desktop showing the remaining campaign posts.",
+          format: "desktop",
+        },
+        {
+          label: "Mobile image 1 — brand name and latest 6 posts.",
+          alt: "SOLV on mobile showing the brand name and latest six campaign posts.",
+          format: "mobile",
+        },
+        {
+          label: "Mobile image 2 — all 12 posts.",
+          alt: "SOLV Instagram grid on mobile showing all 12 campaign posts.",
+          format: "mobile",
+        },
+      ],
+    },
     sections: [
       {
-        heading: "Overview",
+        heading: "The Brief",
         paragraphs: [
-          "SOLV is a mock Filipino Gen Z energy and focus drink concept. The visual direction uses a tropical palette and a direct, approachable Taglish voice.",
+          "I built SOLV as a mock brand after doing real social media design work for a wellness drink brand. I kept what I learned about bold type, product-led layouts and an energetic feed, then rebuilt everything else: a new product, a new market and a new identity.",
+          "The gap I saw: from my own observation, energy drinks in the Philippines, such as Sting and Cobra, tend to lean on loud, high-energy branding. Few speak to mental exhaustion, which is what students and creatives actually feel.",
+          "Audience: Filipino Gen Z, 16–24, students and creatives. Overwhelmed but optimistic.",
         ],
       },
       {
-        heading: "My role",
-        bullets: [
-          "Brand identity and creative direction",
-          "Taglish copywriting",
-          "Instagram campaign design",
+        heading: "The Idea: Name and Voice",
+        paragraphs: [
+          "The name comes from a phrase Filipinos already say: “solve na”, meaning “it’s handled.” SOLV also reads as the English “solve,” which fits a focus product. Tagline: “Solv na.”",
+          "I kept the voice in Taglish on purpose. I considered English for wider reach, but cultural specificity is the differentiator, and I wanted to show I can build a voice rooted in a market.",
         ],
       },
       {
-        heading: "What I made",
+        heading: "Brand System",
         bullets: [
-          "Brand visual direction",
-          "Product packaging concepts",
-          "Instagram campaign assets",
+          "Wordmark: Bebas Neue Bold, chosen after testing three weights. The heaviest held up at pouch scale.",
+          "Body font: Plus Jakarta Sans.",
+          "Palette: deep green, tropical green, calamansi yellow, mango orange and off-white, drawn from Philippine fruit and foliage.",
+          "Flavor: Calamansi Burst, for brand-color cohesion and local identity.",
+          "Tone: confident chill, culturally Filipino, witty, energetic.",
+        ],
+      },
+      {
+        heading: "Strategy: Story First",
+        paragraphs: [
+          "From my social media marketing coursework: people connect to stories before products. So the campaign opens with the audience’s pain and shows the product last.",
+          "I studied the launch feed of a brand I admire, with single-word posts, restraint and a withheld product. I borrowed the suspense and typographic restraint but compressed the timeline. A brand with no audience can’t afford weeks of mystery, and a reviewer needs to follow the arc quickly.",
+          "The feed is a 12-post, 3-column checkerboard in deep green and off-white, planned one row at a time so the colors stay coherent. Text on each post is only a one-to-three-word hook. The caption carries the emotional weight.",
+        ],
+      },
+      {
+        heading: "The Campaign Arc",
+        paragraphs: [
+          "Rows are labeled in story order. Because Instagram shows newest posts first, the finished grid reads bottom to top.",
+        ],
+        bullets: [
+          "Posts 1–3, tension: “PAGOD KA?” and “KAILAN PA?” around a calamansi-only relief post.",
+          "Posts 4–6, the search and the turn: spilled coffee, “TAMA NA” with calamansi bleeding in, then the first brand element, a green wave with a calamansi.",
+          "Posts 7–9, the tease: a blurred pouch behind outlined type, a hand silhouette with a “loading” pouch, then a hand reaching for a partial pouch.",
+          "Posts 10–12, the reveal: the full pouch with four callouts (Focus Drink, Calamansi Burst, Zero Sugar, “Para sa pagod na Pinoy”), a “SOLV NA” hero shot of the finished drink, and a tilted-pouch product shot on a green gradient.",
+        ],
+      },
+      {
+        heading: "Decisions and Pivots",
+        bullets: [
+          "Replaced English “COMING SOON” with Taglish to keep the voice consistent.",
+          "Moved post 9 to a dark background to fit the checkerboard and make the pouch stand out.",
+          "Switched packaging from a glossy dark pouch to kraft paper. The first version looked too close to the brand that inspired it, and kraft gives an eco, lifestyle feel. This was a deliberate positioning decision to appeal to the intended young, lifestyle-conscious audience, not merely a visual change.",
+          "Reduced the label to about 60% of the pouch face so the kraft shows and it reads as a real product. Dropped single-serve sachets for loose powder with a scoop, to match the eco-friendly positioning.",
+          "Reused layout structures from my earlier client work for the reveal posts, rebuilt entirely with SOLV’s palette, product and copy.",
+        ],
+      },
+      {
+        heading: "Outcome",
+        linkedParagraph: {
+          before:
+            "SOLV is a concept project. The full 12-post campaign has now been published on Instagram at ",
+          label: "@solv_na_solv",
+          href: "https://www.instagram.com/solv_na_solv/",
+          after: ".",
+        },
+      },
+      {
+        heading: "If I Ran This as a Real Launch",
+        paragraphs: [
+          "I would measure saves and shares per post, profile visits after the reveal, and how many people view the full grid.",
+        ],
+      },
+      {
+        heading: "What I’d Change",
+        bullets: [
+          "Plan the reveal posts earlier. I had nine designed posts and three blank pages for a while, and a teaser without a payoff is half a campaign.",
+          "Use one consistent photo treatment across stock and AI-generated images so the set reads as one shoot. AI-generated photos were used for scenes that would normally require a proper shoot; this was a mock project with no allocated shoot budget and without access to equipment for high-quality product photography.",
+          "Test the caption tone with real students before locking the voice.",
         ],
       },
     ],
