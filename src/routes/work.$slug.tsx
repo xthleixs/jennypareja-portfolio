@@ -65,19 +65,18 @@ function CaseStudy() {
                 {paragraph}
               </p>
             ))}
-            {project.caseStudy.summaryLink && (
-              <p className="case-study-lede">
-                Instagram:{" "}
+            {project.caseStudy.summaryLinks?.map((link) => (
+              <p key={link.label} className="case-study-lede">
                 <a
-                  href={project.caseStudy.summaryLink.href}
+                  href={link.href}
                   target="_blank"
                   rel="noreferrer"
                   className="text-link"
                 >
-                  {project.caseStudy.summaryLink.label}
+                  {link.label} ↗
                 </a>
               </p>
-            )}
+            ))}
           </>
         ) : (
           <>
@@ -92,6 +91,18 @@ function CaseStudy() {
                 <li key={tag}>{tag}</li>
               ))}
             </ul>
+            {project.summaryLinks?.map((link) => (
+              <p key={link.label} className="case-study-lede">
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-link"
+                >
+                  {link.label} ↗
+                </a>
+              </p>
+            ))}
           </>
         )}
       </div>
@@ -134,22 +145,7 @@ function CaseStudy() {
                     ))}
                   </ul>
                 )}
-                {section.heading === "Status & links" && project.links && (
-                  <ul className="tag-list">
-                    {project.links.map((link) => (
-                      <li key={link.label}>
-                        <a
-                          href={link.href}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="text-link"
-                        >
-                          {link.label} ↗
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+
               </div>
             </section>
             {project.caseStudy && section.heading === "The Campaign Arc" && (
