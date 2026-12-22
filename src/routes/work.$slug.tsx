@@ -134,6 +134,22 @@ function CaseStudy() {
                     ))}
                   </ul>
                 )}
+                {section.heading === "Status & links" && project.links && (
+                  <ul className="tag-list">
+                    {project.links.map((link) => (
+                      <li key={link.label}>
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-link"
+                        >
+                          {link.label} ↗
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </section>
             {project.caseStudy && section.heading === "The Campaign Arc" && (
