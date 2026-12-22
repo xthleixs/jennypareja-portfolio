@@ -206,6 +206,7 @@ export const projects: Project[] = [
     tags: ["Brand identity", "Creative direction", "Taglish copywriting", "Instagram campaign"],
     featured: true,
     featureImage: {
+      src: "/__l5e/assets-v1/cd15cdde-e2a4-48c1-8735-f58beb036ddf/solv-feature-grid.jpg",
       label: "Feature image — cropped mobile photo showing all 12 posts.",
       alt: "SOLV Instagram campaign on mobile, cropped to show all 12 posts.",
       format: "feature",
@@ -221,21 +222,25 @@ export const projects: Project[] = [
       ],
       gallery: [
         {
+          src: "/__l5e/assets-v1/68ff5534-dead-4c4e-9173-c8686b3668f3/solv-desktop-header.png",
           label: "Desktop image 1 — brand name and latest 5 posts.",
           alt: "SOLV on desktop showing the brand name and latest five campaign posts.",
           format: "desktop",
         },
         {
+          src: "/__l5e/assets-v1/b4f24d99-1353-40d6-a0e0-059116effb7f/solv-desktop-posts.png",
           label: "Desktop image 2 — the rest of the posts.",
           alt: "SOLV on desktop showing the remaining campaign posts.",
           format: "desktop",
         },
         {
+          src: "/__l5e/assets-v1/a355036d-9cd7-41f3-89f9-abfe4e95fc34/solv-mobile-header.jpg",
           label: "Mobile image 1 — brand name and latest 6 posts.",
           alt: "SOLV on mobile showing the brand name and latest six campaign posts.",
           format: "mobile",
         },
         {
+          src: "/__l5e/assets-v1/004a4cf0-0d4c-44d8-ba0d-7022645568a6/solv-mobile-grid.jpg",
           label: "Mobile image 2 — all 12 posts.",
           alt: "SOLV Instagram grid on mobile showing all 12 campaign posts.",
           format: "mobile",
