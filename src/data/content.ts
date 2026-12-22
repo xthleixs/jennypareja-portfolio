@@ -43,6 +43,7 @@ export interface Project {
   caseStudy?: CaseStudy;
   featureImage?: ProjectImage;
   externalLink?: { label: string; href: string };
+  links?: { label: string; href: string }[];
 }
 
 export const categoryOrder: {
@@ -89,7 +90,7 @@ export const projects: Project[] = [
     title: "THE POP. Pickleball Club",
     category: "live",
     categoryLabel: "Live project",
-    status: "Live · Website published; social content not yet launched",
+    status: "Live · Website and social profiles available",
     description:
       "A Philippine budget-pickleball affiliate brand built around helping casual players find accessible gear.",
     role: "Founder · Brand and content direction",
@@ -132,8 +133,14 @@ export const projects: Project[] = [
       },
       {
         heading: "Status & links",
-        paragraphs: ["The website is live. Social content has not yet launched."],
+        paragraphs: ["The website and social profiles are available."],
       },
+    ],
+    links: [
+      { label: "Website", href: "https://thepoppickleballclub.lovable.app/" },
+      { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61595394297764" },
+      { label: "Instagram", href: "https://www.instagram.com/the_poppickleball/?hl=en" },
+      { label: "TikTok", href: "https://www.tiktok.com/@thepoppickleballclub" },
     ],
   },
   {
@@ -150,10 +157,13 @@ export const projects: Project[] = [
       {
         heading: "Overview",
         paragraphs: [
-          "Any Lab is a personal project focused on creating a place to learn and practise music skills.",
+          "Any Lab is a personal music project focused on creating a place to learn and practise music skills. The name comes from my nickname, Enny (Jenny without the “J”), adapted to “ANY” to express unrestricted choice. I also designed the logo myself.",
         ],
       },
-      { heading: "My role", bullets: ["Product concept and application building"] },
+      { heading: "My role", bullets: ["Product concept and application building", "Logo design"] },
+    ],
+    links: [
+      { label: "Website", href: "https://anylabmusic.lovable.app/" },
     ],
   },
   {
@@ -174,6 +184,9 @@ export const projects: Project[] = [
         ],
       },
       { heading: "My role", bullets: ["Team leadership", "Application development"] },
+    ],
+    links: [
+      { label: "PocketVault application", href: "https://pocket-vault-bnpl.lovable.app/auth" },
     ],
   },
   {
