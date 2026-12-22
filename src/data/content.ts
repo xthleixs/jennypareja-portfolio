@@ -24,7 +24,7 @@ export interface CaseStudy {
   statement: string;
   meta: string;
   summary: string[];
-  summaryLink?: { label: string; href: string };
+  summaryLinks?: { label: string; href: string }[];
   gallery: ProjectImage[];
 }
 
@@ -43,7 +43,7 @@ export interface Project {
   caseStudy?: CaseStudy;
   featureImage?: ProjectImage;
   externalLink?: { label: string; href: string };
-  links?: { label: string; href: string }[];
+  summaryLinks?: { label: string; href: string }[];
 }
 
 export const categoryOrder: {
@@ -136,7 +136,7 @@ export const projects: Project[] = [
         paragraphs: ["The website and social profiles are available."],
       },
     ],
-    links: [
+    summaryLinks: [
       { label: "Website", href: "https://thepoppickleballclub.lovable.app/" },
       { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61595394297764" },
       { label: "Instagram", href: "https://www.instagram.com/the_poppickleball/?hl=en" },
@@ -162,7 +162,7 @@ export const projects: Project[] = [
       },
       { heading: "My role", bullets: ["Product concept and application building", "Logo design"] },
     ],
-    links: [
+    summaryLinks: [
       { label: "Website", href: "https://anylabmusic.lovable.app/" },
     ],
   },
@@ -185,8 +185,8 @@ export const projects: Project[] = [
       },
       { heading: "My role", bullets: ["Team leadership", "Application development"] },
     ],
-    links: [
-      { label: "PocketVault application", href: "https://pocket-vault-bnpl.lovable.app/auth" },
+    summaryLinks: [
+      { label: "Application", href: "https://pocket-vault-bnpl.lovable.app/auth" },
     ],
   },
   {
@@ -234,10 +234,9 @@ export const projects: Project[] = [
         "SOLV is a Filipino focus drink concept for tired Gen Z students and creatives. I developed its name, brand identity, packaging direction, and a 12-post Instagram campaign that builds a connection with the audience before revealing the product.",
         "The campaign takes inspiration from a launch style that uses minimal typography, visual restraint, and product suspense. I adapted that approach into a shorter, more cohesive story designed for a brand starting without an established audience.",
       ],
-      summaryLink: {
-        label: "@solv_na_solv",
-        href: "https://www.instagram.com/solv_na_solv/",
-      },
+      summaryLinks: [
+        { label: "Instagram: @solv_na_solv", href: "https://www.instagram.com/solv_na_solv/" },
+      ],
       gallery: [
         {
           src: "/__l5e/assets-v1/68ff5534-dead-4c4e-9173-c8686b3668f3/solv-desktop-header.png",
