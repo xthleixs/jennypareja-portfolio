@@ -190,7 +190,9 @@
 .case-study-section h2 { margin: 0; font-size: 30px; }
 .case-study-section p, .case-study-section li { color: var(--muted); font-size: 14px; line-height: 1.8; }
 .case-study-section p:last-child { margin-bottom: 0; }
-.case-study-section ul { margin: 0; padding-left: 18px; }
+.case-study-section ul { margin: 0; padding: 0; list-style: none; }
+.case-study-section li { position: relative; }
+.case-study-section li::before { content: "•"; position: absolute; left: -18px; color: var(--accent); }
 .about-layout { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 64px; }
 .about-copy > p { max-width: 640px; color: var(--muted); font-size: 18px; line-height: 1.8; }
 .about-artwork { min-height: 520px; }
