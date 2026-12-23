@@ -221,7 +221,7 @@ export const projects: Project[] = [
     featured: true,
     featureImage: {
       src: "/__l5e/assets-v1/cd15cdde-e2a4-48c1-8735-f58beb036ddf/solv-feature-grid.jpg",
-      label: "Feature image — cropped mobile photo showing all 12 posts.",
+      label: "The 12-post grid on Instagram, mobile view.",
       alt: "SOLV Instagram campaign on mobile, cropped to show all 12 posts.",
       format: "feature",
     },
@@ -240,25 +240,25 @@ export const projects: Project[] = [
       gallery: [
         {
           src: "/__l5e/assets-v1/68ff5534-dead-4c4e-9173-c8686b3668f3/solv-desktop-header.png",
-          label: "Desktop image 1 — brand name and latest 5 posts.",
+          label: "Desktop view: profile header and latest posts.",
           alt: "SOLV on desktop showing the brand name and latest five campaign posts.",
           format: "desktop",
         },
         {
           src: "/__l5e/assets-v1/b4f24d99-1353-40d6-a0e0-059116effb7f/solv-desktop-posts.png",
-          label: "Desktop image 2 — the rest of the posts.",
+          label: "Desktop view: the rest of the grid.",
           alt: "SOLV on desktop showing the remaining campaign posts.",
           format: "desktop",
         },
         {
           src: "/__l5e/assets-v1/a355036d-9cd7-41f3-89f9-abfe4e95fc34/solv-mobile-header.jpg",
-          label: "Mobile image 1 — brand name and latest 6 posts.",
+          label: "Mobile view: profile header and latest posts.",
           alt: "SOLV on mobile showing the brand name and latest six campaign posts.",
           format: "mobile",
         },
         {
           src: "/__l5e/assets-v1/004a4cf0-0d4c-44d8-ba0d-7022645568a6/solv-mobile-grid.jpg",
-          label: "Mobile image 2 — all 12 posts.",
+          label: "Mobile view: the full 12-post grid.",
           alt: "SOLV Instagram grid on mobile showing all 12 campaign posts.",
           format: "mobile",
         },
@@ -315,9 +315,9 @@ export const projects: Project[] = [
         bullets: [
           "Replaced English “COMING SOON” with Taglish to keep the voice consistent.",
           "Moved post 9 to a dark background to fit the checkerboard and make the pouch stand out.",
-          "Switched packaging from a glossy dark pouch to kraft paper. The first version looked too close to the brand that inspired it, and kraft gives an eco, lifestyle feel. This was a deliberate positioning decision to appeal to the intended young, lifestyle-conscious audience, not merely a visual change.",
+          "Switched packaging from a glossy dark pouch to kraft paper. The first version looked too close to the brand that inspired it, and kraft signals the eco, lifestyle direction that sets SOLV apart from gym-style energy drinks.",
           "Reduced the label to about 60% of the pouch face so the kraft shows and it reads as a real product. Dropped single-serve sachets for loose powder with a scoop, to match the eco-friendly positioning.",
-          "Reused layout structures from my earlier client work for the reveal posts, rebuilt entirely with SOLV’s palette, product and copy.",
+          "Reused layout structures from my earlier work as a starting point for the reveal posts, rebuilt entirely with SOLV's palette, product and copy.",
         ],
       },
       {
@@ -330,7 +330,7 @@ export const projects: Project[] = [
         heading: "What I’d Change",
         bullets: [
           "Plan the reveal posts earlier. I had nine designed posts and three blank pages for a while, and a teaser without a payoff is half a campaign.",
-          "Use one consistent photo treatment across stock and AI-generated images so the set reads as one shoot. AI-generated photos were used for scenes that would normally require a proper shoot; this was a mock project with no allocated shoot budget and without access to equipment for high-quality product photography.",
+          "Use one consistent photo treatment across stock and AI-generated images so the set reads as one shoot. Product and scene photos are AI-generated, since a mock project has no shoot budget. In a real launch I'd replace them with a proper shoot. The layouts, copy and system are the work on show here.",
           "Test the caption tone with real students before locking the voice.",
         ],
       },
