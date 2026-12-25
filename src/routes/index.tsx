@@ -54,7 +54,6 @@ function Home() {
               height={1200}
               fetchPriority="high"
             />
-            <span className="hero-portrait-caption">JENNY PAREJA · MARKETING & DESIGN</span>
           </div>
         </div>
       </section>
