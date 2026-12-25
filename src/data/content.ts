@@ -59,7 +59,43 @@ export const site = {
     "BSBA Marketing Management student at Cebu Technological University. Exploring marketing through design, digital projects, and hands-on work.",
 };
 
-export const projects: Project[] = [
+export const projects: Project[
+  {
+    slug: "solv",
+    title: "SOLV",
+    category: "mock",
+    categoryLabel: "Mock project",
+    status: "Concept project",
+    description:
+      "A mock Filipino Gen Z energy and focus drink brand with a tropical visual direction and Taglish voice.",
+    role: "Brand and campaign designer",
+    tags: ["Brand identity", "Creative direction", "Taglish copywriting", "Instagram campaign"],
+    featured: true,
+    sections: [
+      {
+        heading: "Overview",
+        paragraphs: [
+          "SOLV is a mock Filipino Gen Z energy and focus drink concept. The visual direction uses a tropical palette and a direct, approachable Taglish voice.",
+        ],
+      },
+      {
+        heading: "My role",
+        bullets: [
+          "Brand identity and creative direction",
+          "Taglish copywriting",
+          "Instagram campaign design",
+        ],
+      },
+      {
+        heading: "What I made",
+        bullets: [
+          "Brand visual direction",
+          "Product packaging concepts",
+          "Instagram campaign assets",
+        ],
+      },
+    ],
+  },
   {
     slug: "the-pop-pickleball-club",
     title: "THE POP. Pickleball Club",
@@ -169,42 +205,6 @@ export const projects: Project[] = [
         ],
       },
       { heading: "My role", bullets: ["Team leadership", "Workflow planning"] },
-    ],
-  },
-  {
-    slug: "solv",
-    title: "SOLV",
-    category: "mock",
-    categoryLabel: "Mock project",
-    status: "Concept project",
-    description:
-      "A mock Filipino Gen Z energy and focus drink brand with a tropical visual direction and Taglish voice.",
-    role: "Brand and campaign designer",
-    tags: ["Brand identity", "Creative direction", "Taglish copywriting", "Instagram campaign"],
-    featured: true,
-    sections: [
-      {
-        heading: "Overview",
-        paragraphs: [
-          "SOLV is a mock Filipino Gen Z energy and focus drink concept. The visual direction uses a tropical palette and a direct, approachable Taglish voice.",
-        ],
-      },
-      {
-        heading: "My role",
-        bullets: [
-          "Brand identity and creative direction",
-          "Taglish copywriting",
-          "Instagram campaign design",
-        ],
-      },
-      {
-        heading: "What I made",
-        bullets: [
-          "Brand visual direction",
-          "Product packaging concepts",
-          "Instagram campaign assets",
-        ],
-      },
     ],
   },
   {
