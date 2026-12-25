@@ -808,3 +808,22 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
     font-size: clamp(24px, 5.8vw, 29px);
   }
 }
+
+
+/* Direct email call-to-action */
+.contact-email-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  margin-top: 22px;
+}
+
+.contact-email-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.home-contact-section .contact-email-button {
+  margin-top: 18px;
+}
