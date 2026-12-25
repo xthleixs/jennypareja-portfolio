@@ -25,6 +25,13 @@ function About() {
   return (
     <>
       <Section className="about-layout about-page-intro">
+        <div className="about-copy">
+          <Eyebrow>About</Eyebrow>
+          <h1 className="page-title">A little about me.</h1>
+          {about.intro.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
         <div className="about-page-portrait">
           <img
             className="about-hero-portrait"
@@ -34,20 +41,13 @@ function About() {
             height={1200}
           />
         </div>
-        <div className="about-copy">
-          <Eyebrow>About</Eyebrow>
-          <h1 className="page-title">A little about me.</h1>
-          {about.intro.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
       </Section>
 
       <Section className="about-details-section">
         <div className="about-details-heading">
           <div>
-            <Eyebrow>Background &amp; capabilities</Eyebrow>
-            <h2>More about my work.</h2>
+            <Eyebrow>A few details</Eyebrow>
+            <h2>A little more about me.</h2>
           </div>
           <p>Scroll horizontally to explore each section.</p>
         </div>
