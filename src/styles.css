@@ -688,34 +688,17 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
   background: #171217;
 }
 
-:root[data-theme="dark"] .project-card-folder {
+.project-card-folder-dark {
   display: none;
 }
 
-:root[data-theme="dark"] .project-card-foldered::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: #101010;
-  border: 1px solid #3B3036;
-  border-radius: 4px 12px 12px 12px;
-  clip-path: polygon(0 9%, 29% 9%, 35% 0, 70% 0, 76% 9%, 100% 9%, 100% 100%, 0 100%);
+:root[data-theme="dark"] .project-card-folder-light {
+  display: none;
 }
 
-:root[data-theme="dark"] .project-card-foldered::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  left: 0;
-  width: 72%;
-  height: 28%;
-  background: #E94F82;
-  clip-path: polygon(0 32%, 39% 32%, 47% 0, 94% 0, 100% 32%, 100% 100%, 0 100%);
-  border-radius: 4px 10px 0 0;
+:root[data-theme="dark"] .project-card-folder-dark {
+  display: block;
 }
-
 :root[data-theme="dark"] .project-card-foldered .project-card-type {
   color: #FFFFFF;
 }
