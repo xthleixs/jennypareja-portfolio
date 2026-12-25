@@ -184,7 +184,10 @@ function Home() {
           )}
         </div>
         {contact.email && (
-          <a className="button button-primary contact-email-button" href={`mailto:${contact.email}`}>
+          <a
+            className="button button-primary contact-email-button"
+            href={`mailto:${contact.email}`}
+          >
             <Mail aria-hidden="true" />
             Email me
           </a>
