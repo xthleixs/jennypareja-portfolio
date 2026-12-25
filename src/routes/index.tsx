@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Instagram, Linkedin, Mail } from "lucide-react";
+import { useState } from "react";
+import { Check, Copy, Instagram, Linkedin, Mail } from "lucide-react";
 import { site, projects, about, contact } from "@/data/content";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { Section, Eyebrow } from "@/components/site/Layout";
@@ -22,6 +23,18 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
+  const [emailCopied, setEmailCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contact.email ?? "");
+      setEmailCopied(true);
+      window.setTimeout(() => setEmailCopied(false), 1800);
+    } catch {
+      setEmailCopied(false);
+    }
+  };
+
   return (
     <>
       <section className="hero-section">
@@ -148,13 +161,17 @@ function Home() {
         </div>
         <div className="home-contact-links">
           {contact.email && (
-            <a className="home-contact-row" href={`mailto:${contact.email}`}>
+            <div className="home-contact-row email-address-row">
               <Mail aria-hidden="true" />
               <span>
                 <small>Email</small>
-                {contact.email}
+                <span className="email-address-value">{contact.email}</span>
               </span>
-            </a>
+              <button className="email-copy-button" type="button" onClick={copyEmail} aria-label="Copy email address">
+                {emailCopied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+                <span>{emailCopied ? "Copied" : "Copy"}</span>
+              </button>
+            </div>
           )}
           {contact.linkedIn && (
             <a
