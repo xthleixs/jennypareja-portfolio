@@ -1162,27 +1162,30 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
 
 
 
-/* About page alignment: introduction left, portrait right, divider at portrait crop */
+
+/* About page: enlarge portrait and keep its crop edge on the divider */
 .about-page-intro {
-  grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr);
   align-items: end;
-  gap: clamp(32px, 5vw, 68px);
-  padding-top: 54px;
+  gap: clamp(28px, 4vw, 54px);
+  padding-top: 42px;
   padding-bottom: 0;
   border-bottom: 1px solid var(--border);
 }
 .about-page-intro .about-copy {
   align-self: center;
-  padding-bottom: 46px;
+  padding-bottom: 48px;
 }
 .about-page-portrait {
-  height: clamp(340px, 42vw, 500px);
+  width: 100%;
+  height: clamp(460px, 50vw, 620px);
   min-height: 0;
-  max-height: 500px;
+  max-height: 620px;
   align-self: end;
   overflow: hidden;
 }
 .about-hero-portrait {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -1203,8 +1206,9 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
     padding-bottom: 0;
   }
   .about-page-portrait {
-    width: min(100%, 420px);
-    height: 320px;
+    width: min(100%, 460px);
+    height: 390px;
+    max-height: 390px;
     justify-self: center;
   }
   .about-details-section {
