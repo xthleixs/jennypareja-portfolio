@@ -537,7 +537,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
 
 /* Homepage vertical-spacing refinement */
 .hero-section { min-height: 0; }
-.hero-inner { padding-top: 48px; padding-bottom: 42px; }
+.hero-inner { padding-top: 48px; padding-bottom: 0; }
 .reading-section { padding-top: 38px; padding-bottom: 42px; }
 .reading-section h2 { margin-bottom: 8px; }
 .reading-section .section-intro { margin-top: 8px; line-height: 1.5; }
@@ -558,7 +558,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
 .home-about-skills .tag-list { margin-top: 10px; }
 .home-contact-section { margin-bottom: 48px; padding: 38px; gap: 38px; }
 @media (max-width: 760px) {
-  .hero-inner { padding-top: 38px; padding-bottom: 28px; gap: 18px; }
+  .hero-inner { padding-top: 38px; padding-bottom: 0; gap: 18px; }
   .hero-portrait-wrap { min-height: 300px; }
   .reading-section { padding-top: 30px; padding-bottom: 32px; }
   .category-guide { gap: 18px 14px; margin-top: 18px; }
