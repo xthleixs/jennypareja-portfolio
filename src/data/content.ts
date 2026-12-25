@@ -59,7 +59,7 @@ export const site = {
     "BSBA Marketing Management student at Cebu Technological University. Exploring marketing through design, digital projects, and hands-on work.",
 };
 
-export const projects: Project[
+export const projects: Project[] = [
   {
     slug: "solv",
     title: "SOLV",
@@ -193,7 +193,7 @@ export const projects: Project[
     title: "Reign Digital: Team Leadership & Workflow",
     category: "class",
     categoryLabel: "Class work",
-    status: "Academic project · Workflow visual not yet available",
+    status: "Academic project",
     description: "A class project focused on team leadership and workflow planning.",
     role: "Team leadership and workflow planning",
     tags: ["Strategic management", "Team leadership", "Workflow"],
