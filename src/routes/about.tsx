@@ -34,9 +34,9 @@ function About() {
         </div>
         <div className="about-page-portrait">
           <img
-            className="about-hero-portrait"
-            src="/images/hero-portrait.png"
-            alt="Portrait of Jenny Pareja"
+            className="home-about-image"
+            src="/images/about-portrait.png"
+            alt="Jenny Pareja smiling in a portrait"
             width={1200}
             height={1200}
           />
