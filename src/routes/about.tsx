@@ -24,22 +24,22 @@ export const Route = createFileRoute("/about")({
 function About() {
   return (
     <>
-      <Section className="about-layout">
+      <Section className="about-layout about-page-intro">
+        <div className="about-page-portrait">
+          <img
+            className="about-hero-portrait"
+            src="/images/hero-portrait.png"
+            alt="Portrait of Jenny Pareja"
+            width={1200}
+            height={1200}
+          />
+        </div>
         <div className="about-copy">
           <Eyebrow>About</Eyebrow>
           <h1 className="page-title">A little about me.</h1>
           {about.intro.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
-        </div>
-        <div className="home-about-image-wrap about-page-portrait">
-          <img
-            className="home-about-image"
-            src="/images/about-portrait.png"
-            alt="Jenny Pareja portrait"
-            width={1200}
-            height={1200}
-          />
         </div>
       </Section>
 
