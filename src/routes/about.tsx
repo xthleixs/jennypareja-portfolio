@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { about } from "@/data/content";
-import { Section, Eyebrow, MonogramPanel } from "@/components/site/Layout";
+import { Section, Eyebrow } from "@/components/site/Layout";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -8,14 +8,12 @@ export const Route = createFileRoute("/about")({
       { title: "Jenny Pareja | Marketing Student" },
       {
         name: "description",
-        content:
-          "About Jenny Pareja, BSBA Marketing Management student at Cebu Technological University, Main Campus.",
+        content: "About Jenny Pareja, marketing student and creative practitioner.",
       },
       { property: "og:title", content: "Jenny Pareja | Marketing Student" },
       {
         property: "og:description",
-        content:
-          "About Jenny Pareja, BSBA Marketing Management student at Cebu Technological University, Main Campus.",
+        content: "About Jenny Pareja, marketing student and creative practitioner.",
       },
       { property: "og:type", content: "profile" },
     ],
@@ -34,90 +32,36 @@ function About() {
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
-        <MonogramPanel className="about-artwork" />
+        <div className="home-about-image-wrap about-page-portrait">
+          <img
+            className="home-about-image"
+            src="/images/about-portrait.png"
+            alt="Jenny Pareja portrait"
+            width={1200}
+            height={1200}
+          />
+        </div>
       </Section>
 
-      {about.education.length > 0 && (
-        <Section className="about-detail-section">
-          <h2>Education</h2>
-          <div className="about-detail-list">
-            {about.education.map((item) => (
-              <article className="about-detail-item" key={item.institution}>
-                <h3>{item.institution}</h3>
-                <p>{item.qualification}</p>
-                <span>{item.period}</span>
-              </article>
+      <Section className="about-detail-section">
+        <h2>Skills &amp; tools</h2>
+        <div className="about-skill-group">
+          <h3>Marketing, design &amp; tools</h3>
+          <ul className="tag-list">
+            {about.skills.professional.map((skill) => (
+              <li key={skill}>{skill}</li>
             ))}
-          </div>
-        </Section>
-      )}
-
-      {(about.skills.professional.length > 0 || about.skills.soft.length > 0) && (
-        <Section className="about-detail-section">
-          <h2>Skills &amp; tools</h2>
-          {about.skills.professional.length > 0 && (
-            <div className="about-skill-group">
-              <h3>Marketing, design &amp; tools</h3>
-              <ul className="tag-list">
-                {about.skills.professional.map((skill) => (
-                  <li key={skill}>{skill}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {about.skills.soft.length > 0 && (
-            <div className="about-skill-group">
-              <h3>Soft skills</h3>
-              <ul className="tag-list">
-                {about.skills.soft.map((skill) => (
-                  <li key={skill}>{skill}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </Section>
-      )}
-
-      {about.certifications.length > 0 && (
-        <Section className="about-detail-section">
-          <h2>Certifications</h2>
-          <div className="about-detail-list">
-            {about.certifications.map((item) => (
-              <article className="about-detail-item" key={item.name}>
-                <h3>{item.name}</h3>
-                <p>{item.issuer} · Certificate of completion</p>
-                <span>{item.date}</span>
-              </article>
+          </ul>
+        </div>
+        <div className="about-skill-group">
+          <h3>Soft skills</h3>
+          <ul className="tag-list">
+            {about.skills.soft.map((skill) => (
+              <li key={skill}>{skill}</li>
             ))}
-          </div>
-        </Section>
-      )}
-
-      {about.experience.length > 0 && (
-        <Section className="about-detail-section">
-          <h2>Experience</h2>
-          <div className="about-detail-list">
-            {about.experience.map((item) => (
-              <article className="about-detail-item" key={`${item.role}-${item.organization}`}>
-                <h3>{item.role}</h3>
-                <p>
-                  {item.organization}
-                  {item.context ? ` · ${item.context}` : ""}
-                </p>
-                {item.location && <span>{item.location}</span>}
-                {item.period && <span>{item.period}</span>}
-                {item.responsibilities && (
-                  <ul>
-                    {item.responsibilities.map((responsibility) => (
-                      <li key={responsibility}>{responsibility}</li>
-                    ))}
-                  </ul>
-                )}
-              </article>
-            ))}
-          </div>
-        </Section>
-      )}
+          </ul>
+        </div>
+      </Section>
     </>
   );
 }
