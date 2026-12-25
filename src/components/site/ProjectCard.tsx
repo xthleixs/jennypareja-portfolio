@@ -19,15 +19,15 @@ export function ProjectCard({ project }: { project: Project }) {
             <li key={tag}>{tag}</li>
           ))}
         </ul>
+        <Link
+          to="/work/$slug"
+          params={{ slug: project.slug }}
+          className="project-card-link"
+          aria-label={`View ${project.title} case study`}
+        >
+          View case study <span aria-hidden="true">↗</span>
+        </Link>
       </div>
-      <Link
-        to="/work/$slug"
-        params={{ slug: project.slug }}
-        className="project-card-link"
-        aria-label={`View ${project.title} case study`}
-      >
-        View case study <span aria-hidden="true">↗</span>
-      </Link>
     </article>
   );
 }
