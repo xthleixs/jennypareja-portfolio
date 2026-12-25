@@ -722,3 +722,23 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
 :root[data-theme="dark"] .home-contact-row:first-child {
   border-color: #383038;
 }
+
+
+/* Keep the case-study link comfortably inside the folder artwork */
+.project-card-foldered {
+  padding-bottom: 64px;
+}
+
+.featured-work-slide .project-card-foldered {
+  padding-bottom: 58px;
+}
+
+@media (max-width: 760px) {
+  .project-card-foldered {
+    padding-bottom: 58px;
+  }
+
+  .featured-work-slide .project-card-foldered {
+    padding-bottom: 54px;
+  }
+}
