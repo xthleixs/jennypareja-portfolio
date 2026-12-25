@@ -328,7 +328,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
   z-index: -1;
   top: -19px;
   left: -1px;
-  width: 42%;
+  width: 52%;
   height: 20px;
   border: 1px solid color-mix(in srgb, var(--folder-tab) 48%, white);
   border-bottom: 0;
