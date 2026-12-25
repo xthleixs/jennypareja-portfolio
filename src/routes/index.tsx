@@ -63,7 +63,7 @@ function Home() {
         <Eyebrow>Portfolio guide</Eyebrow>
         <h2>How to read my work</h2>
         <p className="section-intro">
-          The labels tell you what kind of work you're looking at and where it sits today.
+          Browse by work category. Select a category to jump to its projects on the Work page.
         </p>
         <div className="category-guide">
           <Link to="/work" hash="live" className="category-guide-link">
@@ -102,14 +102,12 @@ function Home() {
         <div className="section-heading-row">
           <div>
             <Eyebrow>Portfolio</Eyebrow>
-            <h2>Selected work</h2>
+            <h2>Work</h2>
             <p className="section-intro">
               A preview of all my projects. Scroll sideways to explore the collection.
             </p>
           </div>
-          <Link to="/work" className="text-link">
-            Browse by category ↗
-          </Link>
+
         </div>
         <div className="featured-work-track" aria-label="All project previews">
           {projects.map((project) => (
@@ -136,6 +134,14 @@ function Home() {
           <Eyebrow>A little about me</Eyebrow>
           <h2>Marketing, with a design lens.</h2>
           <p>{about.teaser}</p>
+          <div className="home-about-skills">
+            <h3>Skills &amp; tools</h3>
+            <ul className="tag-list">
+              {about.skills.professional.map((skill) => (
+                <li key={skill}>{skill}</li>
+              ))}
+            </ul>
+          </div>
           <Link to="/about" className="text-link">
             More about me ↗
           </Link>
