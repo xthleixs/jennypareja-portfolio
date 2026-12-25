@@ -76,23 +76,17 @@ function Home() {
           <Link to="/work" hash="class" className="category-guide-link">
             <span>02</span>
             <h3>Class work</h3>
-            <p>
-              Academic projects, research, and collaborative coursework.
-            </p>
+            <p>Academic projects, research, and collaborative coursework.</p>
           </Link>
           <Link to="/work" hash="mock" className="category-guide-link">
             <span>03</span>
             <h3>Mock projects</h3>
-            <p>
-              Self-directed concepts created to explore brand and campaign thinking.
-            </p>
+            <p>Self-directed concepts created to explore brand and campaign thinking.</p>
           </Link>
           <Link to="/work" hash="subcontract" className="category-guide-link">
             <span>04</span>
             <h3>Subcontract work</h3>
-            <p>
-              Selected support work, with confidential client details kept private.
-            </p>
+            <p>Selected support work, with confidential client details kept private.</p>
           </Link>
         </div>
       </Section>
@@ -106,7 +100,6 @@ function Home() {
               A preview of all my projects. Scroll sideways to explore the collection.
             </p>
           </div>
-
         </div>
         <div className="featured-work-track" aria-label="All project previews">
           {projects.map((project) => (
