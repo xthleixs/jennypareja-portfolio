@@ -27,16 +27,13 @@ function Home() {
       <section className="hero-section">
         <div className="hero-inner">
           <div className="hero-copy">
-            <Eyebrow>
-              {site.name} · {site.role}
-            </Eyebrow>
             <h1>
               Creating with purpose.
               <em>Learning through practice.</em>
             </h1>
             <p>
-              BSBA Marketing Management student at Cebu Technological University, building digital
-              projects and creating brand and social media work through hands-on practice.
+              BSBA Marketing Management student at Cebu Technological University. I build sites and
+              apps and design social media content to learn what I study.
             </p>
             <div className="hero-actions">
               <Link to="/work" className="button button-primary">
