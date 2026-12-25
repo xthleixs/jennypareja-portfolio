@@ -520,3 +520,16 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
   .featured-controls { justify-content: flex-start; }
   .featured-controls .text-link { flex-basis: auto; }
 }
+
+/* About page and skills preview refinements */
+.about-page-portrait {
+  width: 100%;
+  min-height: 440px;
+  max-height: 560px;
+}
+.about-page-portrait .home-about-image { object-fit: cover; }
+.home-about-skills { margin: 28px 0 24px; }
+.home-about-skills h3 { margin: 0 0 12px; font-size: 18px; }
+@media (max-width: 760px) {
+  .about-page-portrait { min-height: 320px; max-height: 420px; }
+}
