@@ -140,7 +140,7 @@
 }
 .project-card:hover { transform: translateY(-4px); }
 .project-card-foldered { min-width: 0; }
-.project-card-foldered .project-type {
+.project-card-foldered .project-card-type {
   position: absolute;
   top: 25%;
   left: 38px;
@@ -234,7 +234,7 @@
 @media (max-width: 760px) {
   .project-card-foldered { min-height: 420px; padding: 158px 28px 32px; }
   .project-card-foldered .project-title { font-size: clamp(25px, 6vw, 31px); }
-  .project-card-foldered .project-type { left: 28px; top: 25%; }
+  .project-card-foldered .project-card-type { left: 28px; top: 25%; }
   .home-work-category { margin-top: 42px; }
   .home-work-category .work-category-heading h3 { font-size: 24px; }
   .site-header-inner, .site-footer-inner { width: min(100% - 32px, 1120px); }
@@ -400,19 +400,22 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
 }
 .featured-work-slide { flex: 0 0 min(430px, 84vw); min-width: 0; scroll-snap-align: start; }
 .featured-work-slide .project-card {
-  min-height: 330px;
+  min-height: 450px;
   height: 100%;
-  padding: 28px;
-  border-color: #F0D5DF;
-  border-radius: 18px;
-  background: rgba(255,255,255,.9);
+  padding: 170px 34px 34px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
-.home-work-section { padding-top: 84px; padding-bottom: 84px; }
-.home-work-category { margin-top: 56px; }
-.home-work-category .work-category-heading { margin-bottom: 18px; }
-.home-work-category .work-category-heading h3 { margin: 0; font-size: 28px; }
-.home-work-category .project-grid { align-items: stretch; }
-.home-work-category .project-card { height: 100%; }
+.featured-work-slide .project-card-folder {
+  object-fit: fill;
+}
+.featured-work-slide .project-card-type {
+  left: 34px;
+}
+.home-project-preview .featured-work-track { align-items: stretch; }
+.home-project-preview .featured-work-slide { flex-basis: min(500px, 86vw); }
+.home-project-preview .section-heading-row { align-items: end; }
 .slider-caption {
   width: 100%;
   max-width: 1120px;

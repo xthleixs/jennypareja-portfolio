@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Instagram, Linkedin, Mail } from "lucide-react";
-import { site, projects, categoryOrder, about, contact } from "@/data/content";
+import { site, projects, about, contact } from "@/data/content";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { Section, Eyebrow } from "@/components/site/Layout";
 
@@ -101,41 +101,27 @@ function Home() {
         </div>
       </Section>
 
-      <Section className="home-work-section">
+      <Section className="featured-section home-project-preview">
         <div className="section-heading-row">
           <div>
             <Eyebrow>Portfolio</Eyebrow>
             <h2>Selected work</h2>
             <p className="section-intro">
-              Browse live projects, class work, mock projects, and selected subcontract work.
+              A preview of all my projects. Scroll sideways to explore the collection.
             </p>
           </div>
           <Link to="/work" className="text-link">
-            View work page ↗
+            Browse by category ↗
           </Link>
         </div>
-        {categoryOrder.map(({ category, heading }) => {
-          const items = projects.filter((project) => project.category === category);
-          if (!items.length) return null;
-          return (
-            <section
-              key={category}
-              id={`home-${category}`}
-              className="home-work-category"
-              aria-labelledby={`home-category-${category}`}
-            >
-              <div className="work-category-heading">
-                <h3 id={`home-category-${category}`}>{heading}</h3>
-                <span>{String(items.length).padStart(2, "0")}</span>
-              </div>
-              <div className="project-grid">
-                {items.map((project) => (
-                  <ProjectCard key={project.slug} project={project} />
-                ))}
-              </div>
-            </section>
-          );
-        })}
+        <div className="featured-work-track" aria-label="All project previews">
+          {projects.map((project) => (
+            <div className="featured-work-slide" key={project.slug}>
+              <ProjectCard project={project} />
+            </div>
+          ))}
+        </div>
+        <p className="slider-caption">Scroll or swipe left and right to browse all projects.</p>
       </Section>
 
       <Section className="home-about">
