@@ -852,3 +852,61 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
     grid-column: 1;
   }
 }
+
+
+/* Visible email address with a compact copy action */
+.email-address-row {
+  min-width: 0;
+}
+.email-address-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.email-copy-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font: 600 11px var(--font-display);
+  cursor: pointer;
+  transition: border-color .2s ease, color .2s ease, background .2s ease;
+}
+.email-copy-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.email-copy-button svg {
+  width: 13px;
+  height: 13px;
+}
+.contact-page .email-address-row {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+.contact-page .email-address-row > svg {
+  width: 18px;
+  color: var(--accent);
+}
+@media (max-width: 480px) {
+  .contact-page .email-address-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 9px;
+  }
+  .contact-page .email-address-row .contact-link-label {
+    display: none;
+  }
+  .email-copy-button {
+    padding: 7px 9px;
+  }
+}
