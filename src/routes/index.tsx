@@ -183,15 +183,17 @@ function Home() {
             </a>
           )}
         </div>
-        {contact.email && (
-          <a
-            className="button button-primary contact-email-button"
-            href={`mailto:${contact.email}`}
-          >
-            <Mail aria-hidden="true" />
-            Email me
+        <div className="contact-action-row">
+          <a className="button button-secondary" href="/files/Jenny-Pareja-CV.pdf" download>
+            Download my CV
           </a>
-        )}
+          {contact.email && (
+            <a className="button button-primary contact-email-button" href={`mailto:${contact.email}`}>
+              <Mail aria-hidden="true" />
+              Email me
+            </a>
+          )}
+        </div>
       </Section>
     </>
   );
