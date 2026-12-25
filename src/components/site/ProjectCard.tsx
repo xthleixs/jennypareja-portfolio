@@ -5,7 +5,7 @@ export function ProjectCard({ project }: { project: Project }) {
   const isSubcontract = project.category === "subcontract";
 
   return (
-    <article className={`project-card ${isSubcontract ? "project-card-text-only" : ""}`}>
+    <article className={`project-card ${isSubcontract ? "project-card-text-only" : "project-card-foldered"}`}>
       {!isSubcontract && (
         <img className="project-card-folder" src="/images/folder.png" alt="" aria-hidden="true" />
       )}
