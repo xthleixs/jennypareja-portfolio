@@ -38,18 +38,24 @@ function Home() {
       <section className="hero-section">
         <div className="hero-inner">
           <div className="hero-copy">
-            <Eyebrow>{site.name} · {site.role}</Eyebrow>
+            <Eyebrow>
+              {site.name} · {site.role}
+            </Eyebrow>
             <h1>
-              Creating with purpose. <em>Learning through practice.</em>
+              Creating with purpose.
+              <em>Learning through practice.</em>
             </h1>
             <p>
-              BSBA Marketing Management student at Cebu Technological University,
-              building digital projects and creating brand and social media work
-              through hands-on practice.
+              BSBA Marketing Management student at Cebu Technological University, building digital
+              projects and creating brand and social media work through hands-on practice.
             </p>
             <div className="hero-actions">
-              <Link to="/work" className="button button-primary">View work</Link>
-              <Link to="/contact" className="button button-secondary">Get in touch</Link>
+              <Link to="/work" className="button button-primary">
+                View work
+              </Link>
+              <Link to="/contact" className="button button-secondary">
+                Get in touch
+              </Link>
             </div>
           </div>
           <div className="hero-portrait-wrap">
@@ -77,7 +83,8 @@ function Home() {
           <Link to="/work" hash="live" className="category-guide-link">
             <span>01</span>
             <h3>Live projects</h3>
-            <p>Self-initiated projects developed from personal ideas and carried through to execution.</p>
+            <p>Self-initiated projects developed from personal ideas and carried through to
+              execution.</p>
           </Link>
           <Link to="/work" hash="class" className="category-guide-link">
             <span>02</span>
@@ -104,13 +111,25 @@ function Home() {
             <h2>Featured work</h2>
           </div>
           <div className="featured-controls">
-            <button type="button" className="slider-control" onClick={() => moveFeatured("previous")} aria-label="Previous featured projects">
+            <button
+              type="button"
+              className="slider-control"
+              onClick={() => moveFeatured("previous")}
+              aria-label="Previous featured projects"
+            >
               <ArrowLeft size={18} aria-hidden="true" />
             </button>
-            <button type="button" className="slider-control" onClick={() => moveFeatured("next")} aria-label="Next featured projects">
+            <button
+              type="button"
+              className="slider-control"
+              onClick={() => moveFeatured("next")}
+              aria-label="Next featured projects"
+            >
               <ArrowRight size={18} aria-hidden="true" />
             </button>
-            <Link to="/work" className="text-link">All work ↗</Link>
+            <Link to="/work" className="text-link">
+              All work ↗
+            </Link>
           </div>
         </div>
         <div className="featured-work-track" ref={featuredTrack} aria-label="Featured projects">
@@ -120,7 +139,9 @@ function Home() {
             </div>
           ))}
         </div>
-        <p className="slider-caption">A selection of live, academic, and concept work. Scroll to explore.</p>
+        <p className="slider-caption">
+          A selection of live, academic, and concept work. Scroll to explore.
+        </p>
       </Section>
 
       <Section className="home-about">
@@ -138,7 +159,9 @@ function Home() {
           <Eyebrow>A little about me</Eyebrow>
           <h2>Marketing, with a design lens.</h2>
           <p>{about.teaser}</p>
-          <Link to="/about" className="text-link">More about me ↗</Link>
+          <Link to="/about" className="text-link">
+            More about me ↗
+          </Link>
         </div>
       </Section>
 
@@ -152,19 +175,36 @@ function Home() {
           {contact.email && (
             <a className="home-contact-row" href={`mailto:${contact.email}`}>
               <Mail aria-hidden="true" />
-              <span><small>Email</small>{contact.email}</span>
+              <span>
+                <small>Email</small>
+                {contact.email}
+              </span>
             </a>
           )}
           {contact.linkedIn && (
-            <a className="home-contact-row" href={contact.linkedIn} target="_blank" rel="noopener noreferrer">
+            <a
+              className="home-contact-row"
+              href={contact.linkedIn}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <Linkedin aria-hidden="true" />
-              <span><small>LinkedIn</small>Jenny Pareja</span>
+              <span>
+                <small>LinkedIn</small>Jenny Pareja
+              </span>
             </a>
           )}
           {contact.instagram && (
-            <a className="home-contact-row" href={contact.instagram} target="_blank" rel="noopener noreferrer">
+            <a
+              className="home-contact-row"
+              href={contact.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <Instagram aria-hidden="true" />
-              <span><small>Instagram</small>@jensight_</span>
+              <span>
+                <small>Instagram</small>@jensight_
+              </span>
             </a>
           )}
         </div>
