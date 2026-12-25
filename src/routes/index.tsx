@@ -83,23 +83,31 @@ function Home() {
           <Link to="/work" hash="live" className="category-guide-link">
             <span>01</span>
             <h3>Live projects</h3>
-            <p>Self-initiated projects developed from personal ideas and carried through to
-              execution.</p>
+            <p>
+              Self-initiated projects developed from personal ideas and carried through to
+              execution.
+            </p>
           </Link>
           <Link to="/work" hash="class" className="category-guide-link">
             <span>02</span>
             <h3>Class work</h3>
-            <p>Academic projects, research, and collaborative coursework.</p>
+            <p>
+              Academic projects, research, and collaborative coursework.
+            </p>
           </Link>
           <Link to="/work" hash="mock" className="category-guide-link">
             <span>03</span>
             <h3>Mock projects</h3>
-            <p>Self-directed concepts created to explore brand and campaign thinking.</p>
+            <p>
+              Self-directed concepts created to explore brand and campaign thinking.
+            </p>
           </Link>
           <Link to="/work" hash="subcontract" className="category-guide-link">
             <span>04</span>
             <h3>Subcontract work</h3>
-            <p>Selected support work, with confidential client details kept private.</p>
+            <p>
+              Selected support work, with confidential client details kept private.
+            </p>
           </Link>
         </div>
       </Section>
