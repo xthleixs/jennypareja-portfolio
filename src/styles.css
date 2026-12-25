@@ -742,3 +742,69 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
     padding-bottom: 54px;
   }
 }
+
+
+/* Compact folder-card typography and keep the content grouped */
+.project-card-foldered {
+  padding-top: 170px;
+  padding-bottom: 46px;
+}
+
+.project-card-foldered .project-card-content {
+  flex: 0 1 auto;
+}
+
+.project-card-foldered .project-title {
+  margin-bottom: 6px;
+  font-size: clamp(25px, 2.4vw, 30px);
+  line-height: 1.05;
+}
+
+.project-card-foldered .project-description {
+  margin-bottom: 7px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.project-card-foldered .project-role {
+  margin: 0 0 7px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.project-card-foldered .tag-list {
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.project-card-foldered .tag-list li {
+  padding: 3px 8px;
+  font-size: 9px;
+  line-height: 1.2;
+}
+
+.project-card-foldered .project-card-link {
+  margin-top: 8px;
+  padding-top: 8px;
+  font-size: 11px;
+}
+
+.featured-work-slide .project-card-foldered {
+  min-height: 430px;
+  padding: 166px 30px 46px;
+}
+
+@media (max-width: 760px) {
+  .project-card-foldered {
+    padding: 158px 28px 42px;
+  }
+
+  .featured-work-slide .project-card-foldered {
+    min-height: 410px;
+    padding: 158px 26px 42px;
+  }
+
+  .project-card-foldered .project-title {
+    font-size: clamp(24px, 5.8vw, 29px);
+  }
+}
