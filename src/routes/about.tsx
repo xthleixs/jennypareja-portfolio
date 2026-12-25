@@ -43,49 +43,60 @@ function About() {
         </div>
       </Section>
 
-      <Section className="about-detail-section">
-        <h2>Education</h2>
-        <div className="about-record-list">
-          {about.education.map((item) => (
-            <article className="about-record" key={item.institution}>
-              <h3>{item.institution}</h3>
-              <p>{item.qualification}</p>
-              <span>{item.period}</span>
-            </article>
-          ))}
+      <Section className="about-details-section">
+        <div className="about-details-heading">
+          <div>
+            <Eyebrow>Background &amp; capabilities</Eyebrow>
+            <h2>More about my work.</h2>
+          </div>
+          <p>Scroll horizontally to explore each section.</p>
         </div>
-      </Section>
+        <div className="about-details-track" aria-label="About details, scroll horizontally">
+          <article className="about-details-slide">
+            <h3>Education</h3>
+            <div className="about-record-list">
+              {about.education.map((item) => (
+                <div className="about-record" key={item.institution}>
+                  <h4>{item.institution}</h4>
+                  <p>{item.qualification}</p>
+                  <span>{item.period}</span>
+                </div>
+              ))}
+            </div>
+          </article>
 
-      <Section className="about-detail-section">
-        <h2>Certifications</h2>
-        <div className="about-record-list">
-          {about.certifications.map((item) => (
-            <article className="about-record" key={item.name}>
-              <h3>{item.name}</h3>
-              <p>{item.issuer}</p>
-              <span>{item.date}</span>
-            </article>
-          ))}
-        </div>
-      </Section>
+          <article className="about-details-slide">
+            <h3>Certifications</h3>
+            <div className="about-record-list">
+              {about.certifications.map((item) => (
+                <div className="about-record" key={item.name}>
+                  <h4>{item.name}</h4>
+                  <p>{item.issuer}</p>
+                  <span>{item.date}</span>
+                </div>
+              ))}
+            </div>
+          </article>
 
-      <Section className="about-detail-section">
-        <h2>Skills &amp; tools</h2>
-        <div className="about-skill-group">
-          <h3>Marketing, design &amp; tools</h3>
-          <ul className="tag-list">
-            {about.skills.professional.map((skill) => (
-              <li key={skill}>{skill}</li>
-            ))}
-          </ul>
-        </div>
-        <div className="about-skill-group">
-          <h3>Soft skills</h3>
-          <ul className="tag-list">
-            {about.skills.soft.map((skill) => (
-              <li key={skill}>{skill}</li>
-            ))}
-          </ul>
+          <article className="about-details-slide about-skills-slide">
+            <h3>Skills &amp; tools</h3>
+            <div className="about-skill-group">
+              <h4>Marketing, design &amp; tools</h4>
+              <ul className="tag-list">
+                {about.skills.professional.map((skill) => (
+                  <li key={skill}>{skill}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="about-skill-group">
+              <h4>Soft skills</h4>
+              <ul className="tag-list">
+                {about.skills.soft.map((skill) => (
+                  <li key={skill}>{skill}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
         </div>
       </Section>
     </>
