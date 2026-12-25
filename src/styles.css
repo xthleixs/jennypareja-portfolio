@@ -1177,7 +1177,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
   content: "";
   position: absolute;
   right: 0;
-  bottom: 28px;
+  bottom: -8px;
   left: 0;
   border-bottom: 1px solid var(--border);
   pointer-events: none;
