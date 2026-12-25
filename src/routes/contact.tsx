@@ -67,6 +67,7 @@ function Contact() {
           </a>
         )}
       </div>
+      {/* CV download will be added when the PDF is provided. */}
       <Link to="/work" className="text-link">
         Explore selected work ↗
       </Link>
