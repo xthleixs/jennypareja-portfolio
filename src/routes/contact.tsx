@@ -67,13 +67,17 @@ function Contact() {
           </a>
         )}
       </div>
-      {contact.email && (
-        <a className="button button-primary contact-email-button" href={`mailto:${contact.email}`}>
-          <Mail aria-hidden="true" />
-          Email me
+      <div className="contact-action-row">
+        <a className="button button-secondary" href="/files/Jenny-Pareja-CV.pdf" download>
+          Download my CV
         </a>
-      )}
-      {/* CV download will be added when the PDF is provided. */}
+        {contact.email && (
+          <a className="button button-primary contact-email-button" href={`mailto:${contact.email}`}>
+            <Mail aria-hidden="true" />
+            Email me
+          </a>
+        )}
+      </div>
       <Link to="/work" className="text-link">
         Explore selected work ↗
       </Link>
