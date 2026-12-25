@@ -1,7 +1,6 @@
-import { useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Instagram, Linkedin, Mail } from "lucide-react";
-import { site, projects, about, contact } from "@/data/content";
+import { Instagram, Linkedin, Mail } from "lucide-react";
+import { site, projects, categoryOrder, about, contact } from "@/data/content";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { Section, Eyebrow } from "@/components/site/Layout";
 
@@ -23,16 +22,6 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const featured = projects.filter((project) => project.featured);
-  const featuredTrack = useRef<HTMLDivElement>(null);
-
-  function moveFeatured(direction: "previous" | "next") {
-    featuredTrack.current?.scrollBy({
-      left: direction === "next" ? 420 : -420,
-      behavior: "smooth",
-    });
-  }
-
   return (
     <>
       <section className="hero-section">
@@ -112,44 +101,41 @@ function Home() {
         </div>
       </Section>
 
-      <Section className="featured-section">
+      <Section className="home-work-section">
         <div className="section-heading-row">
           <div>
-            <Eyebrow>Selected projects</Eyebrow>
-            <h2>Featured work</h2>
+            <Eyebrow>Portfolio</Eyebrow>
+            <h2>Selected work</h2>
+            <p className="section-intro">
+              Browse live projects, class work, mock projects, and selected subcontract work.
+            </p>
           </div>
-          <div className="featured-controls">
-            <button
-              type="button"
-              className="slider-control"
-              onClick={() => moveFeatured("previous")}
-              aria-label="Previous featured projects"
-            >
-              <ArrowLeft size={18} aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              className="slider-control"
-              onClick={() => moveFeatured("next")}
-              aria-label="Next featured projects"
-            >
-              <ArrowRight size={18} aria-hidden="true" />
-            </button>
-            <Link to="/work" className="text-link">
-              All work ↗
-            </Link>
-          </div>
+          <Link to="/work" className="text-link">
+            View work page ↗
+          </Link>
         </div>
-        <div className="featured-work-track" ref={featuredTrack} aria-label="Featured projects">
-          {featured.map((project) => (
-            <div className="featured-work-slide" key={project.slug}>
-              <ProjectCard project={project} />
-            </div>
-          ))}
-        </div>
-        <p className="slider-caption">
-          A selection of live, academic, and concept work. Scroll to explore.
-        </p>
+        {categoryOrder.map(({ category, heading }) => {
+          const items = projects.filter((project) => project.category === category);
+          if (!items.length) return null;
+          return (
+            <section
+              key={category}
+              id={`home-${category}`}
+              className="home-work-category"
+              aria-labelledby={`home-category-${category}`}
+            >
+              <div className="work-category-heading">
+                <h3 id={`home-category-${category}`}>{heading}</h3>
+                <span>{String(items.length).padStart(2, "0")}</span>
+              </div>
+              <div className="project-grid">
+                {items.map((project) => (
+                  <ProjectCard key={project.slug} project={project} />
+                ))}
+              </div>
+            </section>
+          );
+        })}
       </Section>
 
       <Section className="home-about">

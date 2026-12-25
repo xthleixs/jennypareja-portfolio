@@ -140,14 +140,24 @@
 }
 .project-card:hover { transform: translateY(-4px); }
 .project-card-foldered { min-width: 0; }
-.project-card-foldered .project-card-meta {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-  align-items: start;
-  gap: 8px 14px;
+.project-card-foldered .project-type {
+  position: absolute;
+  top: 25%;
+  left: 38px;
+  z-index: 2;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .15em;
+  line-height: 1;
+  text-transform: uppercase;
 }
-.project-card-foldered .project-status { text-align: right; line-height: 1.5; overflow-wrap: anywhere; }
-.project-card-foldered .project-title { margin: 22px 0 10px; font-size: clamp(26px, 2.7vw, 34px); line-height: 1.12; overflow-wrap: anywhere; }
+.project-card-foldered .project-title {
+  margin: 0 0 12px;
+  font-size: clamp(26px, 2.7vw, 34px);
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
 .project-card-foldered .project-description,
 .project-card-foldered .project-role { max-width: 100%; }
 .project-card-foldered .tag-list { gap: 7px; }
@@ -224,6 +234,9 @@
 @media (max-width: 760px) {
   .project-card-foldered { min-height: 420px; padding: 158px 28px 32px; }
   .project-card-foldered .project-title { font-size: clamp(25px, 6vw, 31px); }
+  .project-card-foldered .project-type { left: 28px; top: 25%; }
+  .home-work-category { margin-top: 42px; }
+  .home-work-category .work-category-heading h3 { font-size: 24px; }
   .site-header-inner, .site-footer-inner { width: min(100% - 32px, 1120px); }
   .site-header-inner { min-height: 68px; }
   .brand-name { display: none; }
@@ -394,14 +407,12 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
   border-radius: 18px;
   background: rgba(255,255,255,.9);
 }
-.featured-work-slide .project-card-foldered {
-  min-height: 420px;
-  padding: 158px 34px 34px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-}
-.featured-work-slide .project-title { font-size: 30px; }
+.home-work-section { padding-top: 84px; padding-bottom: 84px; }
+.home-work-category { margin-top: 56px; }
+.home-work-category .work-category-heading { margin-bottom: 18px; }
+.home-work-category .work-category-heading h3 { margin: 0; font-size: 28px; }
+.home-work-category .project-grid { align-items: stretch; }
+.home-work-category .project-card { height: 100%; }
 .slider-caption {
   width: 100%;
   max-width: 1120px;

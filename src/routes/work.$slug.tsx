@@ -5,7 +5,7 @@ import { Section, Eyebrow } from "@/components/site/Layout";
 export const Route = createFileRoute("/work/$slug")({
   loader: ({ params }) => {
     const project = projects.find(
-      (item) => item.slug === params.slug && item.category !== "subcontract",
+      (item) => item.slug === params.slug,
     );
     if (!project) throw notFound();
     return { project };
