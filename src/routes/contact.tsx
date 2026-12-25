@@ -67,6 +67,15 @@ function Contact() {
           </a>
         )}
       </div>
+      {contact.email && (
+        <a
+          className="button button-primary contact-email-button"
+          href={`mailto:${contact.email}`}
+        >
+          <Mail aria-hidden="true" />
+          Email me
+        </a>
+      )}
       {/* CV download will be added when the PDF is provided. */}
       <Link to="/work" className="text-link">
         Explore selected work ↗
