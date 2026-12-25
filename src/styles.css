@@ -1165,12 +1165,22 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
 
 /* About page: enlarge portrait and keep its crop edge on the divider */
 .about-page-intro {
+  position: relative;
   grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr);
   align-items: end;
   gap: clamp(28px, 4vw, 54px);
   padding-top: 42px;
   padding-bottom: 0;
+  border-bottom: 0;
+}
+.about-page-intro::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 28px;
+  left: 0;
   border-bottom: 1px solid var(--border);
+  pointer-events: none;
 }
 .about-page-intro .about-copy {
   align-self: center;
