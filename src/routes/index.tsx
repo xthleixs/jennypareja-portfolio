@@ -137,7 +137,7 @@ function Home() {
           <div className="home-about-skills">
             <h3>Skills &amp; tools</h3>
             <ul className="tag-list">
-              {about.skills.professional.map((skill) => (
+              {[...about.skills.professional, ...about.skills.soft].map((skill) => (
                 <li key={skill}>{skill}</li>
               ))}
             </ul>
