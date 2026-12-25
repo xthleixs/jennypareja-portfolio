@@ -44,6 +44,32 @@ function About() {
       </Section>
 
       <Section className="about-detail-section">
+        <h2>Education</h2>
+        <div className="about-record-list">
+          {about.education.map((item) => (
+            <article className="about-record" key={item.institution}>
+              <h3>{item.institution}</h3>
+              <p>{item.qualification}</p>
+              <span>{item.period}</span>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      <Section className="about-detail-section">
+        <h2>Certifications</h2>
+        <div className="about-record-list">
+          {about.certifications.map((item) => (
+            <article className="about-record" key={item.name}>
+              <h3>{item.name}</h3>
+              <p>{item.issuer}</p>
+              <span>{item.date}</span>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      <Section className="about-detail-section">
         <h2>Skills &amp; tools</h2>
         <div className="about-skill-group">
           <h3>Marketing, design &amp; tools</h3>
