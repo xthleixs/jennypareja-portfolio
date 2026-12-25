@@ -54,7 +54,7 @@ export const site = {
   title: "Jenny Pareja | Marketing Student",
   role: "Marketing Student",
   monogram: "JP",
-  tagline: "Marketing student. Learning by building.",
+  tagline: "Creating with purpose. Learning through practice.",
   bioLine:
     "BSBA Marketing Management student at Cebu Technological University. Exploring marketing through design, digital projects, and hands-on work.",
 };

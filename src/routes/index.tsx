@@ -1,7 +1,9 @@
+import { useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { site, projects, about } from "@/data/content";
+import { ArrowLeft, ArrowRight, Instagram, Linkedin, Mail } from "lucide-react";
+import { site, projects, about, contact } from "@/data/content";
 import { ProjectCard } from "@/components/site/ProjectCard";
-import { Section, Eyebrow, MonogramPanel } from "@/components/site/Layout";
+import { Section, Eyebrow } from "@/components/site/Layout";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -10,7 +12,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Portfolio of Jenny Pareja, BSBA Marketing Management student interested in marketing design, social media, and graphic design.",
+          "Portfolio of Jenny Pareja, BSBA Marketing Management student creating brand, social media, and digital work through practice.",
       },
       { property: "og:title", content: site.title },
       { property: "og:description", content: site.tagline },
@@ -22,28 +24,46 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   const featured = projects.filter((project) => project.featured);
+  const featuredTrack = useRef<HTMLDivElement>(null);
+
+  function moveFeatured(direction: "previous" | "next") {
+    featuredTrack.current?.scrollBy({
+      left: direction === "next" ? 420 : -420,
+      behavior: "smooth",
+    });
+  }
+
   return (
     <>
       <section className="hero-section">
         <div className="hero-inner">
           <div className="hero-copy">
-            <Eyebrow>
-              {site.name} · {site.role}
-            </Eyebrow>
+            <Eyebrow>{site.name} · {site.role}</Eyebrow>
             <h1>
-              Marketing student. <em>Learning by building.</em>
+              Creating with purpose. <em>Learning through practice.</em>
             </h1>
-            <p>{site.bioLine}</p>
+            <p>
+              BSBA Marketing Management student at Cebu Technological University,
+              building digital projects and creating brand and social media work
+              through hands-on practice.
+            </p>
             <div className="hero-actions">
-              <Link to="/work" className="button button-primary">
-                View work
-              </Link>
-              <Link to="/contact" className="button button-secondary">
-                Get in touch
-              </Link>
+              <Link to="/work" className="button button-primary">View work</Link>
+              <Link to="/contact" className="button button-secondary">Get in touch</Link>
             </div>
           </div>
-          <MonogramPanel className="hero-artwork" />
+          <div className="hero-portrait-wrap">
+            <div className="hero-portrait-orbit" aria-hidden="true" />
+            <img
+              className="hero-portrait"
+              src="/images/hero-portrait.png"
+              alt="Portrait of Jenny Pareja"
+              width={1200}
+              height={1200}
+              fetchPriority="high"
+            />
+            <span className="hero-portrait-caption">JENNY PAREJA · MARKETING & DESIGN</span>
+          </div>
         </div>
       </section>
 
@@ -57,15 +77,12 @@ function Home() {
           <Link to="/work" hash="live" className="category-guide-link">
             <span>01</span>
             <h3>Live projects</h3>
-            <p>
-              Self-initiated projects developed from personal ideas and carried through to
-              execution.
-            </p>
+            <p>Self-initiated projects developed from personal ideas and carried through to execution.</p>
           </Link>
           <Link to="/work" hash="class" className="category-guide-link">
             <span>02</span>
             <h3>Class work</h3>
-            <p>Academic projects and collaborative coursework.</p>
+            <p>Academic projects, research, and collaborative coursework.</p>
           </Link>
           <Link to="/work" hash="mock" className="category-guide-link">
             <span>03</span>
@@ -80,44 +97,76 @@ function Home() {
         </div>
       </Section>
 
-      <Section>
+      <Section className="featured-section">
         <div className="section-heading-row">
           <div>
             <Eyebrow>Selected projects</Eyebrow>
             <h2>Featured work</h2>
           </div>
-          <Link to="/work" className="text-link">
-            All work ↗
-          </Link>
+          <div className="featured-controls">
+            <button type="button" className="slider-control" onClick={() => moveFeatured("previous")} aria-label="Previous featured projects">
+              <ArrowLeft size={18} aria-hidden="true" />
+            </button>
+            <button type="button" className="slider-control" onClick={() => moveFeatured("next")} aria-label="Next featured projects">
+              <ArrowRight size={18} aria-hidden="true" />
+            </button>
+            <Link to="/work" className="text-link">All work ↗</Link>
+          </div>
         </div>
-        <div className="project-grid">
+        <div className="featured-work-track" ref={featuredTrack} aria-label="Featured projects">
           {featured.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+            <div className="featured-work-slide" key={project.slug}>
+              <ProjectCard project={project} />
+            </div>
           ))}
         </div>
+        <p className="slider-caption">A selection of live, academic, and concept work. Scroll to explore.</p>
       </Section>
 
       <Section className="home-about">
-        <div>
-          <Eyebrow>A little about me</Eyebrow>
-          <h2>Marketing through a creative lens.</h2>
+        <div className="home-about-image-wrap">
+          <img
+            className="home-about-image"
+            src="/images/about-portrait.png"
+            alt="Jenny Pareja smiling in a portrait"
+            width={1200}
+            height={1200}
+            loading="lazy"
+          />
         </div>
-        <div>
+        <div className="home-about-copy">
+          <Eyebrow>A little about me</Eyebrow>
+          <h2>Marketing, with a design lens.</h2>
           <p>{about.teaser}</p>
-          <Link to="/about" className="text-link">
-            More about me ↗
-          </Link>
+          <Link to="/about" className="text-link">More about me ↗</Link>
         </div>
       </Section>
 
-      <Section>
-        <div className="contact-band">
-          <Eyebrow>Start a conversation</Eyebrow>
-          <h2>Have a project or role in mind?</h2>
-          <p>I'm open to marketing designer roles in social media and graphic design.</p>
-          <Link to="/contact" className="button button-primary">
-            Get in touch
-          </Link>
+      <Section className="home-contact-section">
+        <div className="home-contact-copy">
+          <Eyebrow>Contact</Eyebrow>
+          <h2>Let's talk about good work.</h2>
+          <p>{contact.intro}</p>
+        </div>
+        <div className="home-contact-links">
+          {contact.email && (
+            <a className="home-contact-row" href={`mailto:${contact.email}`}>
+              <Mail aria-hidden="true" />
+              <span><small>Email</small>{contact.email}</span>
+            </a>
+          )}
+          {contact.linkedIn && (
+            <a className="home-contact-row" href={contact.linkedIn} target="_blank" rel="noopener noreferrer">
+              <Linkedin aria-hidden="true" />
+              <span><small>LinkedIn</small>Jenny Pareja</span>
+            </a>
+          )}
+          {contact.instagram && (
+            <a className="home-contact-row" href={contact.instagram} target="_blank" rel="noopener noreferrer">
+              <Instagram aria-hidden="true" />
+              <span><small>Instagram</small>@jensight_</span>
+            </a>
+          )}
         </div>
       </Section>
     </>
