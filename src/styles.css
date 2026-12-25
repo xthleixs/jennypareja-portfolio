@@ -827,3 +827,28 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
 .home-contact-section .contact-email-button {
   margin-top: 18px;
 }
+
+
+/* Paired CV and email actions */
+.contact-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.contact-action-row .contact-email-button {
+  margin-top: 0;
+}
+
+.home-contact-section .contact-action-row {
+  grid-column: 2;
+  margin-top: 0;
+}
+
+@media (max-width: 760px) {
+  .home-contact-section .contact-action-row {
+    grid-column: 1;
+  }
+}
