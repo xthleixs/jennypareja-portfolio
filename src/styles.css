@@ -1292,3 +1292,32 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
     justify-self: center;
   }
 }
+
+
+/* Keep the portfolio name visible beside the monogram on mobile */
+@media (max-width: 760px) {
+  .brand-mark {
+    flex: 0 1 auto;
+    min-width: 0;
+    gap: 8px;
+  }
+  .brand-monogram {
+    width: 36px;
+    height: 36px;
+  }
+  .brand-name {
+    display: block;
+    min-width: 0;
+    font-size: 12px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .header-actions {
+    flex: 0 0 auto;
+    gap: 8px;
+  }
+  .mobile-menu-button {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+}
