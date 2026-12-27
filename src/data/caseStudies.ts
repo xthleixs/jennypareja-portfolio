@@ -11,6 +11,7 @@ export interface CaseStudyContent {
   summary: string;
   links?: { label: string; href: string }[];
   sections: CaseStudySection[];
+  images?: { desktop?: string[]; mobile?: string[] };
 }
 export const caseStudies: Record<string, CaseStudyContent> = {
   solv: {
