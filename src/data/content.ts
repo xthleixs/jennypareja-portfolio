@@ -189,25 +189,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "reign-digital-team-leadership",
-    title: "Reign Digital: Team Leadership & Workflow",
-    category: "class",
-    categoryLabel: "Class work",
-    status: "Academic project",
-    description: "A class project focused on team leadership and workflow planning.",
-    role: "Team leadership and workflow planning",
-    tags: ["Strategic management", "Team leadership", "Workflow"],
-    sections: [
-      {
-        heading: "Overview",
-        paragraphs: [
-          "A class project examining team leadership and the organization of work within a digital business context.",
-        ],
-      },
-      { heading: "My role", bullets: ["Team leadership", "Workflow planning"] },
-    ],
-  },
-  {
     slug: "social-media-design-ads-support",
     title: "Social Media Design & Ads Support",
     category: "subcontract",
