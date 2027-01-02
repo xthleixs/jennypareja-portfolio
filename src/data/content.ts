@@ -285,9 +285,15 @@ export const about = {
       context: "Thesis project",
     },
     {
-      role: "Team Leader",
+      role: "Project Lead",
       organization: "Reign Digital",
-      context: "Class project",
+      context: "Academic project · Seven-member digital marketing team",
+      responsibilities: [
+        "Led a seven-member team through a semester-long digital marketing project with a small business.",
+        "Assigned roles, coordinated communication, and established a repeatable content workflow.",
+        "Adapted team responsibilities and project priorities in response to partner feedback.",
+        "Helped deliver a content process, calendar templates, and a website prepared for handover.",
+      ],
     },
   ],
 };
