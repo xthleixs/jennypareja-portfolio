@@ -20,6 +20,10 @@ export const caseStudies: Record<string, CaseStudyContent> = {
     meta: "Social media design and campaign strategy · Jenny Pareja · Canva, Instagram",
     summary: "SOLV is a mock Filipino focus drink for tired Gen Z students and creatives. I built the name, Taglish voice, brand system and packaging direction, then designed a 12-post Instagram grid that opens with the audience’s exhaustion and reveals the product last. The campaign is live on Instagram.",
     links: [{label:"Instagram: @solv_na_solv",href:"https://www.instagram.com/solv_na_solv/"}],
+    images: {
+      desktop: ["/images/projects/solv/desktop.png"],
+      mobile: ["/images/projects/solv/mobile.jpg"],
+    },
     sections: [
       {heading:"The brief",paragraphs:["I built SOLV as a mock brand after doing real social media design work for a brand. I kept what I learned about bold type, product-led layouts and an energetic feed, then rebuilt everything else: a new product, a new market and a new identity.","The gap I saw: from my own observation, energy drinks in the Philippines, such as Sting and Cobra, tend to lean on loud, high-energy branding. Few speak to mental exhaustion, which is what students and creatives actually feel.","Audience: Filipino Gen Z, 16–24, students and creatives. Overwhelmed but optimistic."]},
       {heading:"The idea",paragraphs:["The name comes from a phrase Filipinos already say: “solve na”, meaning “it’s handled.” SOLV also reads as the English “solve,” which fits a focus product. Tagline: “Solv na.”","I kept the voice in Taglish on purpose. I considered English for wider reach, but cultural specificity is the differentiator, and I wanted to show I can build a voice rooted in a market."]},
