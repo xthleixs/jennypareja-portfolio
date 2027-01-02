@@ -1375,3 +1375,46 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
   .case-study-content .case-study-section { padding: 24px 0; }
   .case-study-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+/* Long project screenshots stay in a fixed viewport and scroll internally. */
+.case-study-media {
+  display: flex;
+  justify-content: center;
+  width: min(920px, calc(100% - 48px));
+  margin: 38px auto 20px;
+}
+.case-study-image {
+  width: 100%;
+  max-width: 920px;
+  height: clamp(480px, 62vw, 700px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.case-study-image picture,
+.case-study-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.case-study-image img {
+  object-fit: contain;
+  object-position: top center;
+}
+@media (max-width: 760px) {
+  .case-study-media {
+    width: 100%;
+    margin: 24px auto 16px;
+    padding: 0 18px;
+  }
+  .case-study-image {
+    width: min(100%, 360px);
+    height: min(72vh, 680px);
+    margin: 0 auto;
+    border-radius: 18px;
+  }
+}
