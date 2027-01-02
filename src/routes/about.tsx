@@ -78,6 +78,27 @@ function About() {
             </div>
           </article>
 
+          <article className="about-details-slide">
+            <h3>Experience</h3>
+            <div className="about-record-list">
+              {about.experience.map((item) => (
+                <div className="about-record" key={item.organization}>
+                  <h4>{item.role}</h4>
+                  <p>{item.organization}</p>
+                  {item.context && <p>{item.context}</p>}
+                  {item.period && <span>{item.period}</span>}
+                  {item.responsibilities && (
+                    <ul className="about-experience-list">
+                      {item.responsibilities.map((responsibility) => (
+                        <li key={responsibility}>{responsibility}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
+            </div>
+          </article>
+
           <article className="about-details-slide about-skills-slide">
             <h3>Skills &amp; tools</h3>
             <div className="about-skill-group">
