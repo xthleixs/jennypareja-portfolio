@@ -38,6 +38,7 @@ export const caseStudies: Record<string, CaseStudyContent> = {
   "the-pop-pickleball-club": {
     eyebrow:"Live project · In progress",title:"The Pop.: Building a Pickleball Content Brand",meta:"Rebrand · Web design · Content strategy · Jenny Pareja · ChatGPT, Lovable",
     summary:"The Pop. is a pickleball brand and recommendation website I run, built to help players find the gear they need, from everyday picks to higher-end equipment. I rebranded it from Creatr Finds, widened it beyond budget finds, and built the website with Lovable.",
+    images: { desktop: ["/images/projects/thepop/desktop.png"], mobile: ["/images/projects/thepop/mobile.jpg"] },
     links:[{label:"Website",href:"https://thepoppickleballclub.lovable.app/"},{label:"Facebook",href:"https://www.facebook.com/profile.php?id=61595394297764"},{label:"Instagram",href:"https://www.instagram.com/the_poppickleball/?hl=en"},{label:"TikTok",href:"https://www.tiktok.com/@thepoppickleballclub"}],
     sections:[
       {heading:"The brief",paragraphs:["Create one place where pickleball players can easily find the gear they are looking for, whether it is an affordable pick or a higher-end one.","Audience: Filipino pickleball players of every skill level and budget."]},
@@ -66,6 +67,7 @@ export const caseStudies: Record<string, CaseStudyContent> = {
   pocketvault: {
     eyebrow:"Undergraduate thesis",title:"PocketVault: BNPL Tracker and Thesis Output",meta:"Product development · Research leadership · Jenny Pareja · Lovable, GitHub, ChatGPT, R",
     summary:"PocketVault is a personal finance web app I started for my own money, then turned into the output of our thesis on how Buy Now, Pay Later (BNPL) affects financial strain among Gen Z students. It tracks BNPL installments, sets a monthly BNPL budget and shows what a purchase will cost. I built the app while leading a five-person thesis group.",
+    images: { desktop: ["/images/projects/pocketvault/desktop.png"], mobile: ["/images/projects/pocketvault/mobile.jpg"] },
     links:[{label:"Website",href:"https://pocket-vault-bnpl.lovable.app/"}],
     sections:[
       {heading:"Where it started",paragraphs:["PocketVault began as a personal problem, not a school requirement. I had made an app with Lovable a couple of weeks earlier to track my own finances. On November 4, 2026, I had the idea to build a financial tracker, or add one to that app.","The existing trackers I knew didn’t fit my lifestyle."]},
